@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>دليل خدمات الأحياء 13-14 العبور الجديدة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3f8;--card:#fff;--card2:#f1f5f9;--ink:#0f1b28;--mut:#5b6b7c;--line:#d9e2ec;--brand:#0b86c9;--brand2:#dff1fc;--ok:#0b8f68;--red:#d63c3c;--gold:#b27800}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;line-height:1.6;padding-bottom:84px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{max-width:520px;margin:0 auto}
+.hd{display:flex;align-items:center;gap:10px;padding:14px 14px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:10}
+.logo{width:48px;height:48px;border-radius:50%;flex:none;background:#fff;border:2px solid #d9b45a;box-shadow:0 2px 8px rgba(15,27,40,.18);overflow:hidden}
+.logo img{width:100%;height:100%;display:block;object-fit:cover}
+.hd h1{margin:0;font-size:15.5px;font-weight:800;line-height:1.2}
+.hd small{color:var(--gold);font-size:11.5px;display:block;line-height:1.4;margin-top:2px}
+.hd .sp{flex:1}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.pill.red{color:var(--red);border-color:var(--red)}
+</style>
+<style>
+.fbcard{display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:11px 12px;border:1px solid #d6e2fb;background:#f3f7ff;border-radius:16px;text-decoration:none;color:var(--ink)}
+.fbi{flex:none;width:40px;height:40px;border-radius:50%;background:#1877f2;color:#fff;font:700 26px/40px Georgia,serif;text-align:center}
+.fbt{flex:1;display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.5}
+.fbt small{color:var(--mut);font-size:12px}
+.fbg{flex:none;background:#1877f2;color:#fff;border-radius:12px;padding:6px 12px;font-weight:700;font-size:13px}
+</style>
+<div class="app">
+<div class="hd">
+  <div class="logo"><img src="logo.png" alt="شعار مدينتنا الحبيبة – اتحاد ملاك الياقوت والفيروز والواحة والماسة" width="48" height="48"></div>
+  <div><h1>دليل خدمات الأحياء 13-14 العبور الجديدة</h1><small>إهداء من جروب اتحاد ملاك الياقوت · الفيروز · الواحة · الماسة</small></div>
+  <div class="sp"></div>
+  <button class="pill red" id="goEm">📞 طوارئ</button>
+</div>
+
+<style>
+</style>
+
+
+<style>
+.view{display:none;padding:14px}
+.view.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px}
+.box h2{margin:0 0 8px;font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:8px}
+.num{background:var(--brand2);color:var(--brand);border-radius:8px;padding:0 8px;font-size:13px}
+.search{width:100%;border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:11px 14px;font-size:15px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 10px}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zl{grid-column:1/-1;color:var(--mut);font-size:12px;font-weight:700;margin-top:6px}
+.zone:first-child{grid-column:1/-1}
+.zone{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:6px 10px;text-align:right;cursor:pointer}
+.zone b{display:block;font-size:13px}
+.zone span{font-size:10.5px;color:var(--mut)}
+.zone.on{background:var(--ink);color:var(--bg)}
+.zone.on span{color:var(--bg);opacity:.7}
+.grid3{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cat{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:6px 2px;text-align:center;cursor:pointer;font-size:11px;font-weight:600;line-height:1.3}
+.cat i{display:grid;place-items:center;width:28px;height:28px;margin:0 auto 2px;border-radius:9px;background:var(--brand2);font-style:normal;font-size:15px}
+.cat small{display:block;color:var(--mut);font-weight:400;font-size:10px}
+.cat.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.cat.on small{color:#e6f5ff}
+.cat.on i{background:rgba(255,255,255,.2)}
+.res{display:flex;justify-content:space-between;align-items:baseline;margin:4px 2px 8px}
+.res h3{margin:0;font-size:18px;font-weight:800}
+.res span{color:var(--mut);font-size:12px}
+</style>
+
+<section class="view on" id="v_guide">
+  <div class="box">
+    <h2>دليلك لخدمات مدينتك</h2>
+    <p class="sub">المحلات والخدمات اللي محتاجها قريبة منك في الحي 13 و 14</p>
+    <input class="search" id="q" type="search" placeholder="🔍 ابحث عن محل أو خدمة (مثال: صيدلية)">
+  </div>
+  <div class="box" id="b_zones">
+    <h2><span class="num">1</span> اختار المنطقة</h2>
+    <div class="zones" id="zones"></div>
+  </div>
+  <div class="box" id="b_cats" style="display:none">
+    <h2><span class="num" style="color:var(--gold)">2</span> إنت بتدور على إيه؟</h2>
+    <p class="sub" id="zl"></p>
+    <div class="grid3" id="cats"></div>
+  </div>
+  <div id="resw" style="display:none">
+    <div class="res"><div><h3 id="rt">الخدمات المتاحة</h3><span id="rs"></span></div><button class="pill" id="back">← رجوع</button></div>
+    <div id="list"></div>
+  </div>
+</section>
+
+
+
+<section class="view" id="v_em">
+  <div class="box">
+    <h2 style="color:var(--red)">🚑 أرقام الطوارئ</h2>
+    <p class="sub">أرقام الطوارئ الرسمية في مصر. اضغط للاتصال.</p>
+    <div id="em"></div>
+  </div>
+</section>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.ct{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.ci{width:36px;height:36px;flex:none;border-radius:12px;background:var(--brand2);display:grid;place-items:center;font-size:18px}
+.card h4{margin:0;font-size:16px;font-weight:800;line-height:1.35}
+.card .k{color:var(--mut);font-size:12px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.b{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--brand2);color:var(--brand)}
+.b.g{background:rgba(18,184,134,.15);color:var(--ok)}
+.b.r{background:rgba(255,107,107,.16);color:var(--red)}
+.b.bl{background:rgba(30,167,242,.16);color:var(--brand)}
+.b.o{background:rgba(245,185,66,.16);color:var(--gold)}
+.det{background:var(--card2);border-radius:12px;padding:9px 11px;font-size:13px;color:var(--mut);margin-bottom:10px}
+.det div+div{margin-top:3px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1;min-width:120px;text-align:center;text-decoration:none;border-radius:12px;padding:9px 10px;font-weight:700;font-size:14px;background:var(--brand);color:#fff;border:0;cursor:pointer}
+.btn.wa{background:#12b886}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+.btn small{display:block;font-weight:400;font-size:11px;direction:ltr;opacity:.9}
+.star{border:0;background:none;font-size:22px;cursor:pointer;color:var(--mut);margin-inline-start:auto}
+.star.on{color:#f2b01e}
+.empty{text-align:center;color:var(--mut);padding:26px 10px;border:1px dashed var(--line);border-radius:16px}
+.emr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.emr:last-child{border:0}
+.emr b{font-size:15px}
+.emr .n{font-size:22px;font-weight:800;direction:ltr}
+.f label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}
+.f input,.f select,.f textarea{width:100%;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:9px 11px}
+</style>
+
+<section class="view" id="v_fav">
+  <div class="box"><h2>⭐ المفضلة</h2><p class="sub">الخدمات اللي ضغطت عليها بالنجمة، محفوظة على جهازك.</p></div>
+  <div id="listf"></div>
+</section>
+
+<section class="view" id="v_add">
+  <div class="box f">
+    <h2>➕ أضف خدمة</h2>
+    <p class="sub">عندك محل أو خدمة أو جهة ناقصة، أو مسؤول عن خدمة وعايز تحدّث بياناتها؟ املأ البيانات وابعت الرسالة لمسؤول الدليل.</p>
+    <label>اسم الخدمة / المحل</label><input id="f_n">
+    <label>التصنيف</label><select id="f_c"></select>
+    <label>المنطقة</label><select id="f_a"><option>الياقوت</option><option>الفيروز</option><option>الماسة</option><option>الواحة</option><option>خارج الحي</option></select>
+    <label>رقم المسؤول / التليفون</label><input id="f_p" inputmode="tel">
+    <label>العنوان أو علامة مميزة</label><input id="f_ad">
+    <label>مواعيد العمل (اختياري)</label><input id="f_h">
+    <p style="margin:14px 0 0"><button class="btn" id="mk">جهّز الرسالة</button></p>
+    <textarea id="msg" rows="7" style="margin-top:10px;display:none" readonly></textarea>
+    <p style="margin:8px 0 0"><button class="btn ghost" id="cp" style="display:none">نسخ الرسالة</button> <span id="cpm" class="sub"></span></p>
+  </div>
+</section>
+
+<section class="view" id="v_cmp">
+  <div class="box f">
+    <h2>📢 قدّم شكوى</h2>
+    <p class="sub">املأ البيانات وجهّز الشكوى، وبعدها ابعتها بالواتساب أو انسخها.</p>
+    <label>الحي</label><select id="c_h"><option value="">اختار الحي</option><option>الحي 13</option><option>الحي 14</option></select>
+    <label>المنطقة</label><select id="c_a"><option value="">اختار الحي الأول</option></select>
+    <label>رقم العمارة</label><input id="c_b" inputmode="numeric" placeholder="مثال: 294">
+    <label>نوع المشكلة</label><select id="c_t"><option>عامة</option><option>خاصة</option></select>
+    <label>نص المشكلة</label><textarea id="c_x" rows="5" placeholder="اكتب المشكلة بالتفصيل…"></textarea>
+    <label>صورة للمشكلة (اختياري)</label>
+    <input type="file" id="c_i" accept="image/*">
+    <div id="c_pv" style="display:none;margin-top:8px"><img id="c_im" alt="معاينة الصورة" style="max-width:100%;max-height:220px;border-radius:12px;border:1px solid var(--line)"><div><button class="btn ghost sm" id="c_rm" style="margin-top:6px">حذف الصورة</button></div></div>
+    <p id="c_err" class="sub" style="color:var(--red);margin:8px 0 0"></p>
+    <p style="margin:12px 0 0"><button class="btn" id="c_mk">جهّز الشكوى</button></p>
+    <div id="c_out" style="display:none;margin-top:10px">
+      <textarea id="c_msg" rows="8" readonly></textarea>
+      <div class="acts" style="margin-top:8px"><span id="c_was" style="display:contents"></span><button class="btn ghost" id="c_cp">نسخ</button></div>
+      <p class="sub" id="c_note" style="margin:8px 0 0"></p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v_about">
+  <div class="box">
+    <h2>ℹ️ عن الدليل</h2>
+    <p class="sub" style="color:var(--gold);font-weight:700">إهداء من جروب اتحاد ملاك الياقوت · الفيروز · الواحة · الماسة</p>
+    <p class="sub">دليل خدمات الأحياء 13-14 بمدينة العبور الجديدة (الواحة، الياقوت، الفيروز، الماسة): المحلات والخدمات اللي جوه الحي، والجهات الحكومية والخدمات اللي بتحتاجها برا الحي، وكل جهة ليها مسؤول واحد.</p>
+    <p class="sub">البيانات بتتجمع من الأهالي وممكن تتغير، راجع الرقم أو المواعيد قبل ما تروح. تعرف خدمة ناقصة؟ ابعتها من تبويب "أضف خدمة".</p>
+    <a class="fbcard" href="https://www.facebook.com/share/g/1cYnbnWvb7/" target="_blank" rel="noopener"><span class="fbi">f</span><span class="fbt"><b>جروب اتحاد ملاك الياقوت · الفيروز · الواحة · الماسة</b><small>الصفحة الرسمية على فيسبوك – انضم وتابع آخر الأخبار</small></span><span class="fbg">انضمام ‹</span></a>
+    <div style="text-align:center;margin:14px 0 6px"><img src="logo.png" alt="شعار مدينتنا الحبيبة" width="150" height="150" style="width:150px;height:150px;border-radius:50%;border:3px solid #d9b45a;box-shadow:0 4px 14px rgba(15,27,40,.18);background:#fff"></div>
+    <p style="text-align:center;margin:10px 0 0;font-weight:800;color:var(--ink)">م. أيمن السيد</p>
+  </div>
+</section>
+</div>
+
+<style>
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);z-index:20}
+.nav div{max-width:520px;margin:0 auto;display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.nav button{flex:1;border:0;background:none;padding:6px 2px;border-radius:14px;font-size:12px;font-weight:700;color:var(--mut);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}
+.nav button span{font-size:20px}
+.nav button.on{background:var(--brand2);color:var(--brand)}
+.nav button.em{color:var(--red)}
+</style>
+<style>
+#top{position:fixed;left:14px;bottom:86px;z-index:30;display:none;align-items:center;gap:4px;background:var(--brand);color:#fff;border:0;border-radius:99px;padding:9px 16px;font-weight:700;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
+#top.on{display:flex}
+</style>
+<button id="top" aria-label="العودة للأعلى">⬆️ للأعلى</button>
+<nav class="nav"><div>
+  <button data-v="guide" class="on"><span>🧭</span>الدليل</button>
+  <button data-v="fav"><span>⭐</span>المفضلة</button>
+  <button data-v="add"><span>➕</span>أضف خدمة</button>
+  <button data-v="cmp"><span>📢</span>شكوى</button>
+  <button data-v="about"><span>ℹ️</span>عن الدليل</button>
+</div></nav>
+
+<script src="config.js"></script>
+<script>
+const MAP1="https://maps.app.goo.gl/Hhf4ckLPyJNee5VX9",LOC1="سنتر المهندس – بين عمارات 294 - 300 الياقوت";
+const CATS=[
+{k:"pharmacy",i:"💊",n:"صيدليات"},
+{k:"medical",i:"🩺",n:"طبي وعيادات"},
+{k:"market",i:"🛒",n:"تسوق وسوبر ماركت"},
+{k:"food",i:"🍽️",n:"مطاعم"},
+{k:"bakery",i:"🥖",n:"أفران وتموين"},
+{k:"salon",i:"✂️",n:"حلاقة وتجميل"},
+{k:"family",i:"🏥",n:"طب الأسرة"},
+{k:"city",i:"🏛️",n:"جهاز المدينة"},
+{k:"post",i:"📮",n:"البريد"},
+{k:"power",i:"💡",n:"الكهرباء"},
+{k:"water",i:"🚰",n:"المياه"},
+{k:"police",i:"👮",n:"الشرطة"},
+{k:"phone",i:"☎️",n:"السنترال"},
+{k:"repair",i:"🛠️",n:"صيانة ومهن"},
+{k:"trusted",i:"👷",n:"الصنايعية الموثوق فيهم"},
+{k:"cars",i:"🚗",n:"سيارات"},
+{k:"edu",i:"🎓",n:"تعليم"},
+{k:"schools",i:"🎓",n:"المدارس",g:1},
+{k:"gArea",i:"🏘️",n:"جروبات المناطق",g:1},
+{k:"gRes",i:"👥",n:"جروبات السكان المقيمين",g:1},
+{k:"gSchool",i:"🎓",n:"أولياء أمور المدارس",g:1},
+{k:"gWater",i:"💧",n:"جروب مشاكل المياه",g:1},
+{k:"gGas",i:"🔥",n:"جروب أنابيب البوتاجاز",g:1},
+{k:"cylinders",i:"🛢️",n:"أنابيب البوتاجاز"},
+{k:"fire",i:"🚒",n:"المطافئ والحماية المدنية"},
+{k:"ambulance",i:"🚑",n:"الإسعاف"},
+{k:"ngas",i:"🔥",n:"الغاز الطبيعي"},
+{k:"mosques",i:"🕌",n:"المساجد"},
+{k:"civil",i:"🪪",n:"السجل المدني"},
+{k:"youth",i:"⚽",n:"مراكز شباب وملاعب"}
+];
+let S=[];
+const EM=[["🚓","الشرطة","122"],["🚑","الإسعاف","123"],["🚒","المطافئ","180"],["💡","طوارئ الكهرباء","121"],["🔥","طوارئ الغاز","129"],["🚰","طوارئ المياه","125"]];
+S.forEach((x,i)=>x.id=i);
+const ZONES=[
+{k:"",n:"خدمات الحي 13-14",d:"كل المناطق",all:1},
+{k:"الواحة",n:"الواحة",d:"الحي 13"},
+{k:"الياقوت",n:"الياقوت",d:"الحي 14"},
+{k:"الفيروز",n:"الفيروز",d:"الحي 14"},
+{k:"الماسة",n:"الماسة",d:"الحي 14"},
+{k:"gov",n:"مصالح حكومية",d:"كهرباء · مياه · شرطة · بريد",lab:"خدمات محتاجها برا الحي"},
+{k:"out",n:"خدمات خارج الحي",d:"عيادات ومستشفيات"},
+{k:"grp",n:"💬 جروبات الواتساب",d:"حسب التخصص",lab:"أدلة خاصة",all:1},
+{k:"mosq",n:"🕌 دليل المساجد",d:"كل مساجد الأحياء 13-14"},
+{k:"schl",n:"🎓 دليل المدارس",d:"مدارس الحي 14"}
+];
+const scopeOf=z=>z==="gov"?"gov":z==="out"?"out":z==="grp"?"grp":z==="mosq"?"mosq":z==="schl"?"schl":"in";
+const $=id=>document.getElementById(id),cn=k=>CATS.find(c=>c.k===k);
+let zone=null,cat=null,fav=new Set();
+try{fav=new Set(JSON.parse(localStorage.getItem("fav")||"[]"))}catch(e){}
+const saveFav=()=>{try{localStorage.setItem("fav",JSON.stringify([...fav]))}catch(e){}};
+const isMob=p=>/^01\d{9}$/.test(p),dist=a=>a==="الواحة"?"الحي 13":a==="عام"?"الحي 13 و 14":a==="خارج الحي"?"خارج الحي":"الحي 14";
+function zoneOk(x){
+  if(!zone||x.a==="عام"||zone==="gov"||zone==="out"||zone==="grp"||zone==="mosq"||zone==="schl")return true;
+  if(x.a==="ح14")return["الياقوت","الفيروز","الماسة"].includes(zone);
+  if(zone==="d13")return x.a==="الواحة";
+  if(zone==="d14")return["الياقوت","الفيروز","الماسة"].includes(x.a);
+  return x.a===zone;
+}
+function qOk(x){const q=$("q").value.trim();return !q||(x.n+" "+(x.ad||"")+" "+(x.note||"")+" "+cn(x.c).n+" "+x.p.join(" ")).includes(q)}
+const esc=t=>String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const safeUrl=u=>/^https:\/\//i.test(u||"")?esc(u):"";
+function card(x){
+  const c=cn(x.c),f=fav.has(x.n);
+  const bt=x.s==="in"?(x.a==="عام"?"الحي 13 و 14":x.a==="ح14"?"الحي 14":dist(x.a)+" - "+x.a):x.s==="gov"?"مصلحة / جهة خدمية":x.s==="mosq"?"🕌 "+x.a:x.s==="schl"?"🎓 "+(x.a==="ح14"?"الحي 14":x.a+" – الحي 14"):x.s==="grp"?"💬 جروب واتساب"+(x.a==="ح14"?" – الحي 14":x.a&&x.a!=="عام"?" – "+x.a:""):"خارج الحي";
+  let h=`<div class="card"><div class="ct"><div class="ci">${c.i}</div><div><h4>${esc(x.n)}</h4><div class="k">${esc(c.n)}</div></div><button class="star ${f?"on":""}" data-f="${x.id}" aria-label="مفضلة">${f?"★":"☆"}</button></div>
+  <div class="badges"><span class="b ${x.s==="in"?"":"o"}">📍 ${esc(bt)}</span>${x.st?`<span class="b ${x.st[1]}">${esc(x.st[0])}</span>`:""}${x.dl?`<span class="b g">🚴 توصيل</span>`:""}</div>`;
+  if(x.ad||x.h||x.note){h+=`<div class="det">`;
+    if(x.ad)h+=`<div>📍 ${esc(x.ad)}</div>`;
+    if(x.h)h+=`<div>🕘 ${esc(x.h)}</div>`;
+    if(x.note)h+=`<div>${esc(x.note).replace(/\n/g,"<br>")}</div>`;
+    h+=`</div>`}
+  h+=`<div class="acts">`;
+  x.p.forEach(raw=>{const [p,l,m]=raw.split("|");const lb=l?`<small style="direction:rtl">${esc(l)}</small>`:"";const pe=esc(p);if(m!=="w")h+=`<a class="btn" href="tel:${pe}">📞 اتصال${lb}<small>${pe}</small></a>`;if(isMob(p)&&m!=="c")h+=`<a class="btn wa" href="https://wa.me/2${pe}" target="_blank" rel="noopener">💬 واتساب${lb}<small>${pe}</small></a>`});
+  const fb=safeUrl(x.fb),w=safeUrl(x.w),m=safeUrl(x.m);
+  if(fb)h+=`<a class="btn ghost" href="${fb}" target="_blank" rel="noopener">📘 صفحة المدرسة</a>`;
+  if(w)h+=`<a class="btn wa" href="${w}" target="_blank" rel="noopener">💬 انضم للجروب</a>`;
+  if(m)h+=`<a class="btn ghost sm" href="${m}" target="_blank" rel="noopener">🗺️ خريطة</a>`;
+  if(!x.p.length&&!m&&!w&&!fb)h+=`<span class="k">لسه مفيش وسيلة تواصل</span>`;
+  return h+`</div></div>`;
+}
+function catGrid(el,scope,cur,filterFn){
+  const soon={in:["cars"],gov:[],out:[],grp:[],mosq:[],schl:[]}[scope];
+  const base=S.filter(x=>x.s===scope&&filterFn(x));
+  let h=`<button class="cat ${cur===""?"on":""}" data-c=""><i>🔲</i>الكل<small>${base.length}</small></button>`;
+  CATS.forEach(c=>{
+    const n=base.filter(x=>x.c===c.k).length;
+    const show=n||soon.includes(c.k);
+    if(!show)return;
+    h+=`<button class="cat ${cur===c.k?"on":""}" data-c="${c.k}"><i>${c.i}</i>${c.n}<small>${n||"قريباً"}</small></button>`});
+  el.innerHTML=h;
+}
+function list(el,rows,msgSoon){
+  if(rows.length)el.innerHTML=rows.map(card).join("");
+  else el.innerHTML=`<div class="empty">${msgSoon||"مفيش نتائج، جرّب كلمة أو منطقة تانية"}</div>`;
+}
+function draw(){
+  const q=$("q").value.trim();
+  if((zone==="mosq"||zone==="schl")&&cat===null)cat="";
+  $("zones").innerHTML=ZONES.map((z,i)=>(z.lab?`<div class="zl">${z.lab}</div>`:"")+`<button class="zone ${zone===z.k?"on":""}" data-z="${z.k}"><b>${z.n}</b><span>${z.d}</span></button>`).join("");
+  const sc=scopeOf(zone),inSc=x=>zone===null?true:x.s===sc;
+  catGrid($("cats"),sc,cat,x=>zoneOk(x)&&qOk(x));
+  const z=ZONES.find(z=>z.k===(zone||""));
+  $("zl").textContent="المنطقة: "+z.n;
+  $("b_cats").style.display=(zone!==null&&cat===null&&!q)?"":"none";
+  $("resw").style.display=(cat!==null||q)?"":"none";
+  const r=S.filter(x=>inSc(x)&&zoneOk(x)&&qOk(x)&&(!cat||x.c===cat));
+  $("rt").textContent=(zone==="mosq"?"دليل المساجد":zone==="schl"?"دليل المدارس":cat?cn(cat).n:"الخدمات")+" ("+r.length+")";
+  $("rs").textContent=(zone===null?"كل الخدمات":z.n);
+  if(zone==="mosq"&&!q){const c=k=>r.filter(x=>x.st&&x.st[1]===k).length;$("rs").textContent="🟢 "+c("g")+" يعمل · 🟡 "+c("o")+" قريباً · 🔵 "+c("bl")+" تمهيد · 🔴 "+c("r")+" لم يبدأ"}
+  if(zone==="schl"&&!q)$("rs").textContent=r.length+" مدارس في الحي 14";
+  $("back").style.display=((zone==="mosq"||zone==="schl")&&!q)?"none":"";
+  list($("list"),r,cat?"الخدمة دي لسه مفيهاش بيانات، هتتضاف قريباً. تعرف حاجة؟ ابعتها من تبويب أضف خدمة.":"");
+  list($("listf"),S.filter(x=>fav.has(x.n)),"لسه مضفتش حاجة للمفضلة. اضغط ☆ على أي خدمة وهتلاقيها هنا.");
+}
+const up=el=>{try{const h=document.querySelector(".hd").offsetHeight,y=el.getBoundingClientRect().top+window.scrollY-h-8;window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}catch(e){try{el.scrollIntoView()}catch(_){}}};
+$("em").innerHTML=EM.map(e=>`<div class="emr"><div><span style="font-size:22px">${e[0]}</span> <b>${e[1]}</b></div><a class="btn" style="flex:none;min-width:0" href="tel:${e[2]}"><span class="n" style="font-size:18px">${e[2]}</span></a></div>`).join("");
+function show(v){
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v_"+v));
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  window.scrollTo(0,0);
+}
+document.querySelector(".nav").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)};
+$("goEm").onclick=()=>show("em");
+$("zones").onclick=e=>{const b=e.target.closest(".zone");if(!b)return;const nz=b.dataset.z;if(scopeOf(nz)!==scopeOf(zone))cat=null;zone=nz;draw();setTimeout(()=>up($(cat===null?"b_cats":"resw")),80)};
+$("back").onclick=()=>{if($("q").value.trim())$("q").value="";else cat=null;draw();setTimeout(()=>up($("b_cats")),50)};
+$("cats").onclick=e=>{const b=e.target.closest(".cat");if(!b)return;cat=b.dataset.c;draw();setTimeout(()=>up($("resw")),80)};
+document.addEventListener("click",e=>{const v=e.target.dataset&&e.target.dataset.f;if(v===undefined||v==="")return;const k=(S[+v]||{}).n;if(k===undefined)return;fav.has(k)?fav.delete(k):fav.add(k);saveFav();draw()});
+$("q").oninput=draw;
+$("f_c").innerHTML=CATS.filter(c=>!c.g).map(c=>`<option>${c.i} ${c.n}</option>`).join("")+"<option>أخرى</option>";
+$("mk").onclick=()=>{
+  const t=`طلب إضافة/تحديث خدمة – دليل العبور الجديدة (الحي 13 و 14)\nالاسم: ${$("f_n").value}\nالتصنيف: ${$("f_c").value}\nالمنطقة: ${$("f_a").value}\nرقم المسؤول: ${$("f_p").value}\nالعنوان: ${$("f_ad").value}\nالمواعيد: ${$("f_h").value}`;
+  $("msg").style.display="block";$("msg").value=t;$("cp").style.display="inline-block";
+};
+$("cp").onclick=async()=>{try{await navigator.clipboard.writeText($("msg").value);$("cpm").textContent="تم النسخ ✅"}catch(e){$("msg").select();$("cpm").textContent="انسخ النص يدوياً"}};
+const ADMINS=(window.CONFIG&&CONFIG.ADMINS)||{};
+const ZN={"الحي 13":["الواحة"],"الحي 14":["الياقوت","الفيروز","الماسة"]};
+$("c_h").onchange=()=>{const l=ZN[$("c_h").value]||[];$("c_a").innerHTML=l.length?l.map(a=>`<option>${a}</option>`).join(""):'<option value="">اختار الحي الأول</option>'};
+let imgUrl=null;
+$("c_i").onchange=()=>{const f=$("c_i").files[0];if(imgUrl){try{URL.revokeObjectURL(imgUrl)}catch(e){}imgUrl=null}if(!f){$("c_pv").style.display="none";return}imgUrl=URL.createObjectURL(f);$("c_im").src=imgUrl;$("c_pv").style.display="block"};
+$("c_rm").onclick=()=>{$("c_i").value="";$("c_i").onchange()};
+$("c_mk").onclick=()=>{
+  const h=$("c_h").value,a=$("c_a").value,x=$("c_x").value.trim();
+  if(!h||!a||!x){$("c_err").textContent="من فضلك اختار الحي والمنطقة واكتب نص المشكلة.";return}
+  $("c_err").textContent="";
+  const hasImg=!!$("c_i").files[0];
+  const t=`📢 شكوى – دليل الأحياء 13-14 العبور الجديدة\nالحي: ${h}\nالمنطقة: ${a}\nرقم العمارة: ${$("c_b").value.trim()||"—"}\nنوع المشكلة: ${$("c_t").value}\nنص المشكلة: ${x}${hasImg?"\n(مرفق صورة)":""}`;
+  $("c_msg").value=t;$("c_out").style.display="block";
+  const ad=ADMINS[a]||[],enc=encodeURIComponent(t);
+  $("c_was").innerHTML=ad.map((n,i)=>`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/2${n}?text=${enc}">💬 إرسال لأدمن ${a}${ad.length>1?" ("+(i+1)+")":""}</a>`).join("");
+  $("c_note").textContent=hasImg?"الصورة مش بتتبعت تلقائياً: بعد ما يفتح واتساب أرفقها بنفسك في نفس المحادثة.":"";
+};
+$("c_cp").onclick=async()=>{try{await navigator.clipboard.writeText($("c_msg").value);$("c_note").textContent="تم النسخ ✅"}catch(e){$("c_msg").select();$("c_note").textContent="انسخ النص يدوياً"}};
+const tp=$("top");
+const chk=()=>{tp.classList.toggle("on",window.scrollY>350)};
+addEventListener("scroll",chk,{passive:true});chk();
+tp.onclick=()=>{zone=null;cat=null;$("q").value="";draw();try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){window.scrollTo(0,0)}};
+draw();
+
+/* ===== تحميل البيانات من الجدول (CSV) ===== */
+const SCOPES={"داخل الحي":"in","مصلحة حكومية":"gov","خارج الحي":"out","جروب واتساب":"grp","مسجد":"mosq","مدرسة":"schl"};
+function parseCSV(t){
+  t=t.replace(/^\uFEFF/,"");const rows=[];let r=[],f="",q=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
+    else if(ch==='"')q=true;
+    else if(ch===","){r.push(f);f=""}
+    else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;r.push(f);f="";if(r.some(v=>v.trim()!==""))rows.push(r);r=[]}
+    else f+=ch}
+  if(f!==""||r.length){r.push(f);if(r.some(v=>v.trim()!==""))rows.push(r)}
+  return rows;
+}
+function parsePhones(t){
+  return String(t||"").split(/[;؛\n]/).map(v=>v.trim()).filter(Boolean).map(v=>{
+    const m=v.match(/^(\+?\d[\d\s-]*\d)\s*(.*)$/);if(!m)return null;
+    const num=m[1].replace(/[\s-]/g,""),lab=m[2].trim();
+    if(lab==="واتساب"||lab==="واتساب فقط")return num+"|"+lab+"|w";
+    if(lab==="اتصال"||lab==="اتصال فقط")return num+"|"+lab+"|c";
+    return lab?num+"|"+lab:num}).filter(Boolean);
+}
+function rowsToServices(rows){
+  const H=rows[0].map(v=>v.trim()),ix=n=>H.indexOf(n),g=(r,n)=>{const i=ix(n);return i<0?"":(r[i]||"").trim()};
+  const byName={};CATS.forEach(c=>byName[c.n]=c);
+  const out=[];
+  rows.slice(1).forEach(r=>{
+    const n=g(r,"الاسم");if(!n)return;
+    const cname=g(r,"التصنيف")||"أخرى";
+    let c=byName[cname];
+    if(!c){c={k:"x_"+Object.keys(byName).length,i:"📌",n:cname};CATS.push(c);byName[cname]=c}
+    const s=SCOPES[g(r,"النوع")]||"in";
+    let a=g(r,"المنطقة")||"عام";if(a==="الحي 14")a="ح14";
+    const st=g(r,"الحالة");
+    const o={n,c:c.k,s,a,p:parsePhones(g(r,"الأرقام")),ad:g(r,"العنوان"),h:g(r,"المواعيد"),note:g(r,"ملاحظة"),m:g(r,"رابط الخريطة"),w:g(r,"رابط الجروب"),fb:g(r,"رابط فيسبوك")};
+    if(st){const col=st.includes("🟢")?"g":st.includes("🟡")?"o":st.includes("🔵")?"bl":st.includes("🔴")?"r":"bl";o.st=[st,col]}
+    if(g(r,"توصيل")==="نعم")o.dl=1;
+    out.push(o)});
+  return out;
+}
+async function loadData(){
+  const cfg=window.CONFIG||{};
+  const bust=u=>u+(u.includes("?")?"&":"?")+"_="+Date.now();
+  const tries=[];if(cfg.SHEET_URL)tries.push(cfg.SHEET_URL);tries.push("services.csv");
+  for(const u of tries){
+    try{
+      const res=await fetch(bust(u));if(!res.ok)continue;
+      const rows=parseCSV(await res.text());if(rows.length<2)continue;
+      S=rowsToServices(rows);S.forEach((x,i)=>x.id=i);
+      $("f_c").innerHTML=CATS.filter(c=>!c.g).map(c=>`<option>${esc(c.i)} ${esc(c.n)}</option>`).join("")+"<option>أخرى</option>";
+      draw();return;
+    }catch(e){}
+  }
+  $("list").innerHTML='<div class="empty">تعذر تحميل البيانات، حاول مرة أخرى بعد قليل.</div>';
+  $("resw").style.display="block";
+}
+loadData();
+</script>
+</body>
+</html>
