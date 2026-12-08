@@ -157,27 +157,7 @@ a{color:inherit}
   </div>
 </section>
 
-<section class="view" id="v_cmp">
-  <div class="box f">
-    <h2>📢 قدّم شكوى</h2>
-    <p class="sub">املأ البيانات وجهّز الشكوى، وبعدها ابعتها بالواتساب أو انسخها.</p>
-    <label>الحي</label><select id="c_h"><option value="">اختار الحي</option><option>الحي 13</option><option>الحي 14</option></select>
-    <label>المنطقة</label><select id="c_a"><option value="">اختار الحي الأول</option></select>
-    <label>رقم العمارة</label><input id="c_b" inputmode="numeric" placeholder="مثال: 294">
-    <label>نوع المشكلة</label><select id="c_t"><option>عامة</option><option>خاصة</option></select>
-    <label>نص المشكلة</label><textarea id="c_x" rows="5" placeholder="اكتب المشكلة بالتفصيل…"></textarea>
-    <label>صورة للمشكلة (اختياري)</label>
-    <input type="file" id="c_i" accept="image/*">
-    <div id="c_pv" style="display:none;margin-top:8px"><img id="c_im" alt="معاينة الصورة" style="max-width:100%;max-height:220px;border-radius:12px;border:1px solid var(--line)"><div><button class="btn ghost sm" id="c_rm" style="margin-top:6px">حذف الصورة</button></div></div>
-    <p id="c_err" class="sub" style="color:var(--red);margin:8px 0 0"></p>
-    <p style="margin:12px 0 0"><button class="btn" id="c_mk">جهّز الشكوى</button></p>
-    <div id="c_out" style="display:none;margin-top:10px">
-      <textarea id="c_msg" rows="8" readonly></textarea>
-      <div class="acts" style="margin-top:8px"><span id="c_was" style="display:contents"></span><button class="btn ghost" id="c_cp">نسخ</button></div>
-      <p class="sub" id="c_note" style="margin:8px 0 0"></p>
-    </div>
-  </div>
-</section>
+
 
 <section class="view" id="v_about">
   <div class="box">
@@ -209,7 +189,6 @@ a{color:inherit}
   <button data-v="guide" class="on"><span>🧭</span>الدليل</button>
   <button data-v="fav"><span>⭐</span>المفضلة</button>
   <button data-v="add"><span>➕</span>أضف خدمة</button>
-  <button data-v="cmp"><span>📢</span>شكوى</button>
   <button data-v="about"><span>ℹ️</span>عن الدليل</button>
 </div></nav>
 
@@ -352,24 +331,6 @@ $("mk").onclick=()=>{
   $("msg").style.display="block";$("msg").value=t;$("cp").style.display="inline-block";
 };
 $("cp").onclick=async()=>{try{await navigator.clipboard.writeText($("msg").value);$("cpm").textContent="تم النسخ ✅"}catch(e){$("msg").select();$("cpm").textContent="انسخ النص يدوياً"}};
-const ADMINS=(window.CONFIG&&CONFIG.ADMINS)||{};
-const ZN={"الحي 13":["الواحة"],"الحي 14":["الياقوت","الفيروز","الماسة"]};
-$("c_h").onchange=()=>{const l=ZN[$("c_h").value]||[];$("c_a").innerHTML=l.length?l.map(a=>`<option>${a}</option>`).join(""):'<option value="">اختار الحي الأول</option>'};
-let imgUrl=null;
-$("c_i").onchange=()=>{const f=$("c_i").files[0];if(imgUrl){try{URL.revokeObjectURL(imgUrl)}catch(e){}imgUrl=null}if(!f){$("c_pv").style.display="none";return}imgUrl=URL.createObjectURL(f);$("c_im").src=imgUrl;$("c_pv").style.display="block"};
-$("c_rm").onclick=()=>{$("c_i").value="";$("c_i").onchange()};
-$("c_mk").onclick=()=>{
-  const h=$("c_h").value,a=$("c_a").value,x=$("c_x").value.trim();
-  if(!h||!a||!x){$("c_err").textContent="من فضلك اختار الحي والمنطقة واكتب نص المشكلة.";return}
-  $("c_err").textContent="";
-  const hasImg=!!$("c_i").files[0];
-  const t=`📢 شكوى – دليل الأحياء 13-14 العبور الجديدة\nالحي: ${h}\nالمنطقة: ${a}\nرقم العمارة: ${$("c_b").value.trim()||"—"}\nنوع المشكلة: ${$("c_t").value}\nنص المشكلة: ${x}${hasImg?"\n(مرفق صورة)":""}`;
-  $("c_msg").value=t;$("c_out").style.display="block";
-  const ad=ADMINS[a]||[],enc=encodeURIComponent(t);
-  $("c_was").innerHTML=ad.map((n,i)=>`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/2${n}?text=${enc}">💬 إرسال لأدمن ${a}${ad.length>1?" ("+(i+1)+")":""}</a>`).join("");
-  $("c_note").textContent=hasImg?"الصورة مش بتتبعت تلقائياً: بعد ما يفتح واتساب أرفقها بنفسك في نفس المحادثة.":"";
-};
-$("c_cp").onclick=async()=>{try{await navigator.clipboard.writeText($("c_msg").value);$("c_note").textContent="تم النسخ ✅"}catch(e){$("c_msg").select();$("c_note").textContent="انسخ النص يدوياً"}};
 const tp=$("top");
 const chk=()=>{tp.classList.toggle("on",window.scrollY>350)};
 addEventListener("scroll",chk,{passive:true});chk();
@@ -432,6 +393,15 @@ async function loadData(){
   $("resw").style.display="block";
 }
 loadData();
+
+/* رابط نموذج إضافة الخدمات (Google Form): لو موجود يظهر زر فتح النموذج بدل رسالة الواتساب */
+(function(){
+  var u=(window.CONFIG&&window.CONFIG.FORM_URL)||"";
+  if(!/^https:\/\//.test(u))return;
+  var box=document.querySelector("#v_add .box");if(!box)return;
+  box.innerHTML='<h2>➕ أضف خدمة</h2><p class="sub">عندك محل أو خدمة أو جهة ناقصة، أو مسؤول عن خدمة وعايز تحدّث بياناتها؟ املأ النموذج، والطلب بيوصل لمسؤول الدليل مباشرة ويتراجع قبل ما يظهر.</p><p style="margin:16px 0 4px"><a class="btn" target="_blank" rel="noopener" href="'+u.replace(/"/g,"")+'">📝 افتح نموذج إضافة الخدمة</a></p><p class="sub" style="margin-top:10px">هتحتاج: اسم الخدمة، التصنيف، المنطقة، ورقم المسؤول.</p>';
+})();
+
 </script>
 </body>
 </html>
