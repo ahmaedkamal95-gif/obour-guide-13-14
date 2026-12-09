@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>منصة خدمات الأحياء 13-14 العبور الجديدة</title>
-<meta name="description" content="صيدليات، صنايعية، مخابز، مستشفيات، جهات حكومية وأرقام طوارئ… كل خدمات الواحة والياقوت والفيروز والماسة في مكان واحد.">
+<meta name="description" content="صيدليات، مخابز، مستشفيات، جهات حكومية وأرقام طوارئ… كل خدمات الواحة والياقوت والفيروز والماسة في مكان واحد.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="منصة خدمات الأحياء 13-14 – العبور الجديدة">
-<meta property="og:description" content="صيدليات، صنايعية، مخابز، مستشفيات، جهات حكومية وأرقام طوارئ… كل خدمات الواحة والياقوت والفيروز والماسة في مكان واحد.">
+<meta property="og:description" content="صيدليات، مخابز، مستشفيات، جهات حكومية وأرقام طوارئ… كل خدمات الواحة والياقوت والفيروز والماسة في مكان واحد.">
 <meta property="og:url" content="https://ahmaedkamal95-gif.github.io/obour-guide-13-14/">
 <meta property="og:image" content="https://ahmaedkamal95-gif.github.io/obour-guide-13-14/preview.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="شعار مدينتنا الحبيبة – منصة خدمات الأحياء 13-14 العبور الجديدة">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="منصة خدمات الأحياء 13-14 – العبور الجديدة">
-<meta name="twitter:description" content="صيدليات، صنايعية، مخابز، مستشفيات، جهات حكومية وأرقام طوارئ… كل خدمات الواحة والياقوت والفيروز والماسة في مكان واحد.">
+<meta name="twitter:description" content="صيدليات، مخابز، مستشفيات، جهات حكومية وأرقام طوارئ… كل خدمات الواحة والياقوت والفيروز والماسة في مكان واحد.">
 <meta name="twitter:image" content="https://ahmaedkamal95-gif.github.io/obour-guide-13-14/preview.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -173,6 +173,23 @@ a{color:inherit}
 
 
 
+<section class="view" id="v_share">
+  <div class="box">
+    <h2>📤 شارك المنصة</h2>
+    <p class="sub">ساعد جيرانك يلاقوا خدمات الحي بسهولة: ابعت لهم الرابط بضغطة.</p>
+    <div id="sh_pv" class="det" style="white-space:pre-line;direction:rtl"></div>
+    <div class="acts" style="margin-top:6px">
+      <a class="btn wa" id="sh_wa" target="_blank" rel="noopener">💬 مشاركة على واتساب</a>
+      <a class="btn" id="sh_fb" target="_blank" rel="noopener" style="background:#1877f2">📘 مشاركة على فيسبوك</a>
+    </div>
+    <div class="acts" style="margin-top:8px">
+      <button class="btn ghost" id="sh_cp">🔗 نسخ الرابط</button>
+      <button class="btn ghost" id="sh_nt" style="display:none">📲 خيارات أخرى</button>
+    </div>
+    <p id="sh_m" class="sub" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
 <section class="view" id="v_about">
   <div class="box">
     <h2>ℹ️ عن المنصة</h2>
@@ -189,7 +206,7 @@ a{color:inherit}
 <style>
 .nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);z-index:20}
 .nav div{max-width:520px;margin:0 auto;display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
-.nav button{flex:1;border:0;background:none;padding:6px 2px;border-radius:14px;font-size:12px;font-weight:700;color:var(--mut);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}
+.nav button{flex:1;min-width:0;white-space:nowrap;border:0;background:none;padding:6px 1px;border-radius:14px;font-size:11px;font-weight:700;color:var(--mut);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}
 .nav button span{font-size:20px}
 .nav button.on{background:var(--brand2);color:var(--brand)}
 .nav button.em{color:var(--red)}
@@ -203,6 +220,7 @@ a{color:inherit}
   <button data-v="guide" class="on"><span>🧭</span>الدليل</button>
   <button data-v="fav"><span>⭐</span>المفضلة</button>
   <button data-v="add"><span>➕</span>أضف خدمة</button>
+  <button data-v="share"><span>📤</span>شارك المنصة</button>
   <button data-v="about"><span>ℹ️</span>عن المنصة</button>
 </div></nav>
 
@@ -345,6 +363,13 @@ $("mk").onclick=()=>{
   $("msg").style.display="block";$("msg").value=t;$("cp").style.display="inline-block";
 };
 $("cp").onclick=async()=>{try{await navigator.clipboard.writeText($("msg").value);$("cpm").textContent="تم النسخ ✅"}catch(e){$("msg").select();$("cpm").textContent="انسخ النص يدوياً"}};
+const SHARE_URL="https://ahmaedkamal95-gif.github.io/obour-guide-13-14/";
+const SHARE_TXT="📢 منصة خدمات الأحياء 13-14 – العبور الجديدة\nصيدليات، مخابز، مستشفيات، جهات حكومية وأرقام طوارئ… كل الخدمات في مكان واحد 👇\n"+SHARE_URL;
+$("sh_pv").textContent=SHARE_TXT;
+$("sh_wa").href="https://wa.me/?text="+encodeURIComponent(SHARE_TXT);
+$("sh_fb").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(SHARE_URL);
+$("sh_cp").onclick=async()=>{try{await navigator.clipboard.writeText(SHARE_URL);$("sh_m").textContent="تم نسخ الرابط ✅"}catch(e){$("sh_m").textContent="انسخ الرابط يدوياً: "+SHARE_URL}};
+if(navigator.share){$("sh_nt").style.display="";$("sh_nt").onclick=()=>{navigator.share({title:"منصة خدمات الأحياء 13-14",text:SHARE_TXT}).catch(()=>{})}}
 const tp=$("top");
 const chk=()=>{tp.classList.toggle("on",window.scrollY>350)};
 addEventListener("scroll",chk,{passive:true});chk();
