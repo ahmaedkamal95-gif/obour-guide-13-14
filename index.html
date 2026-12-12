@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0b86c9">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>منصة خدمات الأحياء 13-14 العبور الجديدة</title>
 <meta name="description" content="صيدليات، مخابز، مستشفيات، جهات حكومية وأرقام طوارئ… كل خدمات الواحة والياقوت والفيروز والماسة في مكان واحد.">
 <meta property="og:type" content="website">
@@ -196,6 +200,8 @@ a{color:inherit}
     <p class="sub" style="color:var(--gold);font-weight:700">إهداء من جروب اتحاد ملاك الياقوت · الفيروز · الواحة · الماسة</p>
     <p class="sub">منصة خدمات الأحياء 13-14 بمدينة العبور الجديدة (الواحة، الياقوت، الفيروز، الماسة): المحلات والخدمات اللي جوه الحي، والجهات الحكومية والخدمات اللي بتحتاجها برا الحي، وكل جهة ليها مسؤول واحد.</p>
     <p class="sub">البيانات بتتجمع من الأهالي وممكن تتغير، راجع الرقم أو المواعيد قبل ما تروح. تعرف خدمة ناقصة؟ ابعتها من تبويب "أضف خدمة".</p>
+    <p class="sub">📲 <b>تثبيت المنصة على موبايلك:</b> من Chrome اضغط ⋮ ثم "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية"، وهتلاقي أيقونة المنصة جنب تطبيقاتك.</p>
+    <button class="btn" id="inst" style="display:none;margin:6px 0">📲 ثبّت المنصة الآن</button>
     <a class="fbcard" href="https://www.facebook.com/share/g/1cYnbnWvb7/" target="_blank" rel="noopener"><span class="fbi">f</span><span class="fbt"><b>جروب اتحاد ملاك الياقوت · الفيروز · الواحة · الماسة</b><small>الصفحة الرسمية على فيسبوك – انضم وتابع آخر الأخبار</small></span><span class="fbg">انضمام ‹</span></a>
     <div style="text-align:center;margin:14px 0 6px"><img src="logo.png" alt="شعار مدينتنا الحبيبة" width="150" height="150" style="width:150px;height:150px;border-radius:50%;border:3px solid #d9b45a;box-shadow:0 4px 14px rgba(15,27,40,.18);background:#fff"></div>
     <p style="text-align:center;margin:10px 0 0;font-weight:800;color:var(--ink)">م. أيمن السيد</p>
@@ -287,7 +293,8 @@ function zoneOk(x){
   if(zone==="d14")return["الياقوت","الفيروز","الماسة"].includes(x.a);
   return x.a===zone;
 }
-function qOk(x){const q=$("q").value.trim();return !q||(x.n+" "+(x.ad||"")+" "+(x.note||"")+" "+cn(x.c).n+" "+x.p.join(" ")).includes(q)}
+const norm=s=>String(s||"").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).toLowerCase();
+function qOk(x){const q=norm($("q").value.trim());return !q||norm(x.n+" "+(x.ad||"")+" "+(x.note||"")+" "+cn(x.c).n+" "+x.p.join(" ")).includes(q)}
 const esc=t=>String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 const safeUrl=u=>/^https:\/\//i.test(u||"")?esc(u):"";
 function card(x){
@@ -306,6 +313,8 @@ function card(x){
   if(fb)h+=`<a class="btn ghost" href="${fb}" target="_blank" rel="noopener">📘 صفحة المدرسة</a>`;
   if(w)h+=`<a class="btn wa" href="${w}" target="_blank" rel="noopener">💬 انضم للجروب</a>`;
   if(m)h+=`<a class="btn ghost sm" href="${m}" target="_blank" rel="noopener">🗺️ خريطة</a>`;
+  {const ph=x.p.map(r=>r.split("|")[0]).slice(0,2).join(" - ");const tx=x.n+(ph?"\n📞 "+ph:"")+(x.ad?"\n📍 "+x.ad:"")+"\n\nمن منصة خدمات الأحياء 13-14:\n"+SHARE_URL;
+  h+=`<a class="btn ghost sm" href="https://wa.me/?text=${encodeURIComponent(tx)}" target="_blank" rel="noopener">📤 شارك</a>`}
   if(!x.p.length&&!m&&!w&&!fb)h+=`<span class="k">لسه مفيش وسيلة تواصل</span>`;
   return h+`</div></div>`;
 }
@@ -419,19 +428,26 @@ async function loadData(){
   const cfg=window.CONFIG||{};
   const bust=u=>u+(u.includes("?")?"&":"?")+"_="+Date.now();
   const tries=[];if(cfg.SHEET_URL)tries.push(cfg.SHEET_URL);tries.push("services.csv");
+  const apply=txt=>{const rows=parseCSV(txt);if(rows.length<2)return false;
+    S=rowsToServices(rows);S.forEach((x,i)=>x.id=i);
+    $("f_c").innerHTML=CATS.filter(c=>!c.g).map(c=>`<option>${esc(c.i)} ${esc(c.n)}</option>`).join("")+"<option>أخرى</option>";
+    draw();return true};
   for(const u of tries){
     try{
       const res=await fetch(bust(u));if(!res.ok)continue;
-      const rows=parseCSV(await res.text());if(rows.length<2)continue;
-      S=rowsToServices(rows);S.forEach((x,i)=>x.id=i);
-      $("f_c").innerHTML=CATS.filter(c=>!c.g).map(c=>`<option>${esc(c.i)} ${esc(c.n)}</option>`).join("")+"<option>أخرى</option>";
-      draw();return;
+      const txt=await res.text();
+      if(apply(txt)){try{localStorage.setItem("obour_csv",txt)}catch(e){}return}
     }catch(e){}
   }
+  try{const sv=localStorage.getItem("obour_csv");
+    if(sv&&apply(sv)){const n=document.createElement("div");n.className="empty";n.style.cssText="padding:6px;font-size:12px";n.textContent="📶 النت ضعيف — معروضة آخر نسخة محفوظة من الدليل";$("list").parentNode.insertBefore(n,$("list"));return}}catch(e){}
   $("list").innerHTML='<div class="empty">تعذر تحميل البيانات، حاول مرة أخرى بعد قليل.</div>';
   $("resw").style.display="block";
 }
+let _dp=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();_dp=e;$("inst").style.display="inline-block"});
+$("inst").onclick=async()=>{if(_dp){_dp.prompt();await _dp.userChoice;_dp=null;$("inst").style.display="none"}};
 loadData();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 
 /* رابط نموذج إضافة الخدمات (Google Form): لو موجود يظهر زر فتح النموذج بدل رسالة الواتساب */
 (function(){
