@@ -310,7 +310,7 @@ function card(x){
   h+=`<div class="acts">`;
   x.p.forEach(raw=>{const [p,l,m]=raw.split("|");const lb=l?`<small style="direction:rtl">${esc(l)}</small>`:"";const pe=esc(p);if(m!=="w")h+=`<a class="btn" href="tel:${pe}">📞 اتصال${lb}<small>${pe}</small></a>`;if(isMob(p)&&m!=="c")h+=`<a class="btn wa" href="https://wa.me/2${pe}" target="_blank" rel="noopener">💬 واتساب${lb}<small>${pe}</small></a>`});
   const fb=safeUrl(x.fb),w=safeUrl(x.w),m=safeUrl(x.m);
-  if(fb)h+=`<a class="btn ghost" href="${fb}" target="_blank" rel="noopener">📘 صفحة المدرسة</a>`;
+  if(fb)h+=`<a class="btn ghost" href="${fb}" target="_blank" rel="noopener">📘 صفحة فيسبوك</a>`;
   if(w)h+=`<a class="btn wa" href="${w}" target="_blank" rel="noopener">💬 انضم للجروب</a>`;
   if(m)h+=`<a class="btn ghost sm" href="${m}" target="_blank" rel="noopener">🗺️ خريطة</a>`;
   {const ph=x.p.map(r=>r.split("|")[0]).slice(0,2).join(" - ");const tx=x.n+(ph?"\n📞 "+ph:"")+(x.ad?"\n📍 "+x.ad:"")+"\n\nمن منصة خدمات الأحياء 13-14:\n"+SHARE_URL;
