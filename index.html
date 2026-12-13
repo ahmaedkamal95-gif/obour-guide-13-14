@@ -73,10 +73,12 @@ a{color:inherit}
 .num{background:var(--brand2);color:var(--brand);border-radius:8px;padding:0 8px;font-size:13px}
 .search{width:100%;border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:11px 14px;font-size:15px}
 .sub{color:var(--mut);font-size:13px;margin:0 0 10px}
-.zones{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zones{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .zl{grid-column:1/-1;color:var(--mut);font-size:12px;font-weight:700;margin-top:6px}
 .zone:first-child{grid-column:1/-1}
-.zone{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:6px 10px;text-align:right;cursor:pointer}
+.zone{grid-column:span 3;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:6px 10px;text-align:right;cursor:pointer}
+.zone.w3{grid-column:span 2;padding:6px 8px}
+.zone.w3 b{font-size:12px;line-height:1.4}
 .zone b{display:block;font-size:13px}
 .zone span{font-size:10.5px;color:var(--mut)}
 .zone.on{background:var(--ink);color:var(--bg)}
@@ -165,7 +167,7 @@ a{color:inherit}
     <p class="sub">عندك محل أو خدمة أو جهة ناقصة، أو مسؤول عن خدمة وعايز تحدّث بياناتها؟ املأ البيانات وابعت الرسالة لمسؤول المنصة.</p>
     <label>اسم الخدمة / المحل</label><input id="f_n">
     <label>التصنيف</label><select id="f_c"></select>
-    <label>المنطقة</label><select id="f_a"><option>الياقوت</option><option>الفيروز</option><option>الماسة</option><option>الواحة</option><option>خارج الحي</option></select>
+    <label>المنطقة</label><select id="f_a"><option>الياقوت</option><option>الفيروز</option><option>الماسة</option><option>اللؤلؤة</option><option>الواحة</option><option>خارج الحي</option></select>
     <label>رقم المسؤول / التليفون</label><input id="f_p" inputmode="tel">
     <label>العنوان أو علامة مميزة</label><input id="f_ad">
     <label>مواعيد العمل (اختياري)</label><input id="f_h">
@@ -272,8 +274,9 @@ const ZONES=[
 {k:"",n:"خدمات الحي 13-14",d:"كل المناطق",all:1},
 {k:"الواحة",n:"الواحة",d:"الحي 13"},
 {k:"الياقوت",n:"الياقوت",d:"الحي 14"},
-{k:"الفيروز",n:"الفيروز",d:"الحي 14"},
-{k:"الماسة",n:"الماسة",d:"الحي 14"},
+{k:"الفيروز",n:"الفيروز",d:"الحي 14",w3:1},
+{k:"الماسة",n:"الماسة",d:"الحي 14",w3:1},
+{k:"اللؤلؤة",n:"اللؤلؤة – فالي تورز",d:"الحي 14",w3:1},
 {k:"gov",n:"مصالح حكومية",d:"كهرباء · مياه · شرطة · بريد",lab:"خدمات محتاجها برا الحي"},
 {k:"out",n:"خدمات خارج الحي",d:"مستشفيات · مطاعم · أسواق"},
 {k:"grp",n:"💬 جروبات الواتساب",d:"حسب التخصص",lab:"أدلة خاصة",all:1},
@@ -288,9 +291,9 @@ const saveFav=()=>{try{localStorage.setItem("fav",JSON.stringify([...fav]))}catc
 const isMob=p=>/^01\d{9}$/.test(p),dist=a=>a==="الواحة"?"الحي 13":a==="عام"?"الحي 13 و 14":a==="خارج الحي"?"خارج الحي":"الحي 14";
 function zoneOk(x){
   if(!zone||x.a==="عام"||zone==="gov"||zone==="out"||zone==="grp"||zone==="mosq"||zone==="schl")return true;
-  if(x.a==="ح14")return["الياقوت","الفيروز","الماسة"].includes(zone);
+  if(x.a==="ح14")return["الياقوت","الفيروز","الماسة","اللؤلؤة"].includes(zone);
   if(zone==="d13")return x.a==="الواحة";
-  if(zone==="d14")return["الياقوت","الفيروز","الماسة"].includes(x.a);
+  if(zone==="d14")return["الياقوت","الفيروز","الماسة","اللؤلؤة"].includes(x.a);
   return x.a===zone;
 }
 const norm=s=>String(s||"").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).toLowerCase();
@@ -336,7 +339,7 @@ function list(el,rows,msgSoon){
 function draw(){
   const q=$("q").value.trim();
   if((zone==="mosq"||zone==="schl")&&cat===null)cat="";
-  $("zones").innerHTML=ZONES.map((z,i)=>(z.lab?`<div class="zl">${z.lab}</div>`:"")+`<button class="zone ${zone===z.k?"on":""}" data-z="${z.k}"><b>${z.n}</b><span>${z.d}</span></button>`).join("");
+  $("zones").innerHTML=ZONES.map((z,i)=>(z.lab?`<div class="zl">${z.lab}</div>`:"")+`<button class="zone ${z.w3?"w3 ":""}${zone===z.k?"on":""}" data-z="${z.k}"><b>${z.n}</b><span>${z.d}</span></button>`).join("");
   const sc=scopeOf(zone),inSc=x=>zone===null?true:x.s===sc;
   catGrid($("cats"),sc,cat,x=>zoneOk(x)&&qOk(x));
   const z=ZONES.find(z=>z.k===(zone||""));
