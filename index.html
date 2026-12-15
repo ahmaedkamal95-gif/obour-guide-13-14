@@ -363,7 +363,7 @@ function draw(){
   if(zone==="schl"&&!q)$("rs").textContent=r.length+" مدارس في الحي 14";
   $("back").style.display=((zone==="mosq"||zone==="schl"||zone==="flt")&&!q)?"none":"";
   if(zone==="flt"&&!q)$("rs").textContent="اضغط على الرقم للاتصال مباشرة";
-  if(zone==="flt"&&r.length){const ord=["flt1","flt2","flt3"];$("list").innerHTML=ord.map(k=>{const g=r.filter(x=>x.c===k);return g.length?`<div class="fg">${cn(k).i} ${esc(cn(k).n)}</div>`+g.map(card).join(""):""}).join("")+r.filter(x=>!ord.includes(x.c)).map(card).join("")}
+  if(zone==="flt"&&r.length){const ord=["flt1","flt3","flt2"];$("list").innerHTML=ord.map(k=>{const g=r.filter(x=>x.c===k);return g.length?`<div class="fg">${cn(k).i} ${esc(cn(k).n)}</div>`+g.map(card).join(""):""}).join("")+r.filter(x=>!ord.includes(x.c)).map(card).join("")}
   else list($("list"),r,cat?"الخدمة دي لسه مفيهاش بيانات، هتتضاف قريباً. تعرف حاجة؟ ابعتها من تبويب أضف خدمة.":"");
   list($("listf"),S.filter(x=>fav.has(x.n)),"لسه مضفتش حاجة للمفضلة. اضغط ☆ على أي خدمة وهتلاقيها هنا.");
 }
