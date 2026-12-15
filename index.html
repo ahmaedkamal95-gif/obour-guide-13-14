@@ -81,7 +81,8 @@ a{color:inherit}
 .zone.w3 b{font-size:12px;line-height:1.4}
 .zone b{display:block;font-size:13px}
 .zone span{font-size:10.5px;color:var(--mut)}
-.zone.alt:not(.on){background:#fff6e8;border-color:#e6c38f}
+.zone.alt span{font-size:9.5px;white-space:nowrap}
+.zone.alt:not(.on){border-right:5px solid #c0392b}
 .zone.on{background:var(--ink);color:var(--bg)}
 .zone.on span{color:var(--bg);opacity:.7}
 .grid3{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -290,7 +291,7 @@ const ZONES=[
 {k:"grp",n:"💬 جروبات الواتساب",d:"حسب التخصص",lab:"أدلة خاصة",all:1},
 {k:"mosq",n:"🕌 دليل المساجد",d:"كل مساجد الأحياء 13-14"},
 {k:"schl",n:"🎓 دليل المدارس",d:"مدارس الحي 14"},
-{k:"flt",n:"⚠️ أعطال وشكاوى",d:"طوارئ الكهرباء • الصيانة والنظافة • شكاوى الجهاز والشرطة",alt:1}
+{k:"flt",n:"⚠️ أعطال وشكاوى",d:"طوارئ كهرباء · صيانة · شكاوى · شرطة",alt:1}
 ];
 const scopeOf=z=>z==="gov"?"gov":z==="out"?"out":z==="grp"?"grp":z==="mosq"?"mosq":z==="schl"?"schl":z==="flt"?"flt":"in";
 const $=id=>document.getElementById(id),cn=k=>CATS.find(c=>c.k===k);
