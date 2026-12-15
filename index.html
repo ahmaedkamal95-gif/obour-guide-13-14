@@ -81,6 +81,7 @@ a{color:inherit}
 .zone.w3 b{font-size:12px;line-height:1.4}
 .zone b{display:block;font-size:13px}
 .zone span{font-size:10.5px;color:var(--mut)}
+.zone.alt:not(.on){background:#fff6e8;border-color:#e6c38f}
 .zone.on{background:var(--ink);color:var(--bg)}
 .zone.on span{color:var(--bg);opacity:.7}
 .grid3{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -123,6 +124,7 @@ a{color:inherit}
     <h2 style="color:var(--red)">🚑 أرقام الطوارئ</h2>
     <p class="sub">أرقام الطوارئ الرسمية في مصر. اضغط للاتصال.</p>
     <div id="em"></div>
+    <button class="emnote" id="emFlt">⚠️ لأعطال الكهرباء والصيانة وشكاوى الجهاز والشرطة، ادخل على قسم «أعطال وشكاوى» ‹</button>
   </div>
 </section>
 
@@ -150,6 +152,9 @@ a{color:inherit}
 .empty{text-align:center;color:var(--mut);padding:26px 10px;border:1px dashed var(--line);border-radius:16px}
 .emr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
 .emr:last-child{border:0}
+.fg{font-weight:800;font-size:15px;color:var(--ink);margin:16px 2px 8px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.fg:first-child{margin-top:4px}
+.emnote{display:block;width:100%;margin-top:14px;padding:12px;border:1px solid #e6c38f;background:#fff6e8;border-radius:14px;font:700 14px/1.7 inherit;color:#6b4a10;text-align:right;cursor:pointer}
 .emr b{font-size:15px}
 .emr .n{font-size:22px;font-weight:800;direction:ltr}
 .f label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}
@@ -265,7 +270,10 @@ const CATS=[
 {k:"ngas",i:"🔥",n:"الغاز الطبيعي"},
 {k:"mosques",i:"🕌",n:"المساجد"},
 {k:"civil",i:"🪪",n:"السجل المدني"},
-{k:"youth",i:"⚽",n:"مراكز شباب وملاعب"}
+{k:"youth",i:"⚽",n:"مراكز شباب وملاعب"},
+{k:"flt1",i:"⚡",n:"أعطال المرافق والصيانة",g:1},
+{k:"flt2",i:"🏛️",n:"جهاز المدينة والشكاوى",g:1},
+{k:"flt3",i:"🚓",n:"الأمن والشرطة والمطافي",g:1}
 ];
 let S=[];
 const EM=[["🚓","الشرطة","122"],["🚑","الإسعاف","123"],["🚒","المطافئ","180"],["💡","طوارئ الكهرباء","121"],["🔥","طوارئ الغاز","129"],["🚰","طوارئ المياه","125"]];
@@ -281,16 +289,17 @@ const ZONES=[
 {k:"out",n:"خدمات خارج الحي",d:"مستشفيات · مطاعم · أسواق"},
 {k:"grp",n:"💬 جروبات الواتساب",d:"حسب التخصص",lab:"أدلة خاصة",all:1},
 {k:"mosq",n:"🕌 دليل المساجد",d:"كل مساجد الأحياء 13-14"},
-{k:"schl",n:"🎓 دليل المدارس",d:"مدارس الحي 14"}
+{k:"schl",n:"🎓 دليل المدارس",d:"مدارس الحي 14"},
+{k:"flt",n:"⚠️ أعطال وشكاوى",d:"طوارئ الكهرباء • الصيانة والنظافة • شكاوى الجهاز والشرطة",alt:1}
 ];
-const scopeOf=z=>z==="gov"?"gov":z==="out"?"out":z==="grp"?"grp":z==="mosq"?"mosq":z==="schl"?"schl":"in";
+const scopeOf=z=>z==="gov"?"gov":z==="out"?"out":z==="grp"?"grp":z==="mosq"?"mosq":z==="schl"?"schl":z==="flt"?"flt":"in";
 const $=id=>document.getElementById(id),cn=k=>CATS.find(c=>c.k===k);
 let zone=null,cat=null,fav=new Set();
 try{fav=new Set(JSON.parse(localStorage.getItem("fav")||"[]"))}catch(e){}
 const saveFav=()=>{try{localStorage.setItem("fav",JSON.stringify([...fav]))}catch(e){}};
 const isMob=p=>/^01\d{9}$/.test(p),dist=a=>a==="الواحة"?"الحي 13":a==="عام"?"الحي 13 و 14":a==="خارج الحي"?"خارج الحي":"الحي 14";
 function zoneOk(x){
-  if(!zone||x.a==="عام"||zone==="gov"||zone==="out"||zone==="grp"||zone==="mosq"||zone==="schl")return true;
+  if(!zone||x.a==="عام"||zone==="gov"||zone==="out"||zone==="grp"||zone==="mosq"||zone==="schl"||zone==="flt")return true;
   if(x.a==="ح14")return["الياقوت","الفيروز","الماسة","اللؤلؤة"].includes(zone);
   if(zone==="d13")return x.a==="الواحة";
   if(zone==="d14")return["الياقوت","الفيروز","الماسة","اللؤلؤة"].includes(x.a);
@@ -302,7 +311,7 @@ const esc=t=>String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").rep
 const safeUrl=u=>/^https:\/\//i.test(u||"")?esc(u):"";
 function card(x){
   const c=cn(x.c),f=fav.has(x.n);
-  const bt=x.s==="in"?(x.a==="عام"?"الحي 13 و 14":x.a==="ح14"?"الحي 14":dist(x.a)+" - "+x.a):x.s==="gov"?"مصلحة / جهة خدمية":x.s==="mosq"?"🕌 "+x.a:x.s==="schl"?"🎓 "+(x.a==="ح14"?"الحي 14":x.a+" – الحي 14"):x.s==="grp"?"💬 جروب واتساب"+(x.a==="ح14"?" – الحي 14":x.a&&x.a!=="عام"?" – "+x.a:""):"خارج الحي";
+  const bt=x.s==="in"?(x.a==="عام"?"الحي 13 و 14":x.a==="ح14"?"الحي 14":dist(x.a)+" - "+x.a):x.s==="gov"?"مصلحة / جهة خدمية":x.s==="flt"?"أعطال وشكاوى":x.s==="mosq"?"🕌 "+x.a:x.s==="schl"?"🎓 "+(x.a==="ح14"?"الحي 14":x.a+" – الحي 14"):x.s==="grp"?"💬 جروب واتساب"+(x.a==="ح14"?" – الحي 14":x.a&&x.a!=="عام"?" – "+x.a:""):"خارج الحي";
   let h=`<div class="card"><div class="ct"><div class="ci">${c.i}</div><div><h4>${esc(x.n)}</h4><div class="k">${esc(c.n)}</div></div><button class="star ${f?"on":""}" data-f="${x.id}" aria-label="مفضلة">${f?"★":"☆"}</button></div>
   <div class="badges"><span class="b ${x.s==="in"?"":"o"}">📍 ${esc(bt)}</span>${x.st?`<span class="b ${x.st[1]}">${esc(x.st[0])}</span>`:""}${x.dl?`<span class="b g">🚴 توصيل</span>`:""}</div>`;
   if(x.ad||x.h||x.note){h+=`<div class="det">`;
@@ -322,7 +331,7 @@ function card(x){
   return h+`</div></div>`;
 }
 function catGrid(el,scope,cur,filterFn){
-  const soon={in:["cars"],gov:[],out:[],grp:[],mosq:[],schl:[]}[scope];
+  const soon={in:["cars"],gov:[],out:[],grp:[],mosq:[],schl:[],flt:[]}[scope];
   const base=S.filter(x=>x.s===scope&&filterFn(x));
   let h=`<button class="cat ${cur===""?"on":""}" data-c=""><i>🔲</i>الكل<small>${base.length}</small></button>`;
   CATS.forEach(c=>{
@@ -338,8 +347,8 @@ function list(el,rows,msgSoon){
 }
 function draw(){
   const q=$("q").value.trim();
-  if((zone==="mosq"||zone==="schl")&&cat===null)cat="";
-  $("zones").innerHTML=ZONES.map((z,i)=>(z.lab?`<div class="zl">${z.lab}</div>`:"")+`<button class="zone ${z.w3?"w3 ":""}${zone===z.k?"on":""}" data-z="${z.k}"><b>${z.n}</b><span>${z.d}</span></button>`).join("");
+  if((zone==="mosq"||zone==="schl"||zone==="flt")&&cat===null)cat="";
+  $("zones").innerHTML=ZONES.map((z,i)=>(z.lab?`<div class="zl">${z.lab}</div>`:"")+`<button class="zone ${z.w3?"w3 ":""}${z.alt?"alt ":""}${zone===z.k?"on":""}" data-z="${z.k}"><b>${z.n}</b><span>${z.d}</span></button>`).join("");
   const sc=scopeOf(zone),inSc=x=>zone===null?true:x.s===sc;
   catGrid($("cats"),sc,cat,x=>zoneOk(x)&&qOk(x));
   const z=ZONES.find(z=>z.k===(zone||""));
@@ -347,12 +356,14 @@ function draw(){
   $("b_cats").style.display=(zone!==null&&cat===null&&!q)?"":"none";
   $("resw").style.display=(cat!==null||q)?"":"none";
   const r=S.filter(x=>inSc(x)&&zoneOk(x)&&qOk(x)&&(!cat||x.c===cat));
-  $("rt").textContent=(zone==="mosq"?"دليل المساجد":zone==="schl"?"دليل المدارس":cat?cn(cat).n:"الخدمات")+" ("+r.length+")";
+  $("rt").textContent=(zone==="mosq"?"دليل المساجد":zone==="schl"?"دليل المدارس":zone==="flt"?"أعطال وشكاوى":cat?cn(cat).n:"الخدمات")+" ("+r.length+")";
   $("rs").textContent=(zone===null?"كل الخدمات":z.n);
   if(zone==="mosq"&&!q){const c=k=>r.filter(x=>x.st&&x.st[1]===k).length;$("rs").textContent="🟢 "+c("g")+" يعمل · 🟡 "+c("o")+" قريباً · 🔵 "+c("bl")+" تمهيد · 🔴 "+c("r")+" لم يبدأ"}
   if(zone==="schl"&&!q)$("rs").textContent=r.length+" مدارس في الحي 14";
-  $("back").style.display=((zone==="mosq"||zone==="schl")&&!q)?"none":"";
-  list($("list"),r,cat?"الخدمة دي لسه مفيهاش بيانات، هتتضاف قريباً. تعرف حاجة؟ ابعتها من تبويب أضف خدمة.":"");
+  $("back").style.display=((zone==="mosq"||zone==="schl"||zone==="flt")&&!q)?"none":"";
+  if(zone==="flt"&&!q)$("rs").textContent="اضغط على الرقم للاتصال مباشرة";
+  if(zone==="flt"&&r.length){const ord=["flt1","flt2","flt3"];$("list").innerHTML=ord.map(k=>{const g=r.filter(x=>x.c===k);return g.length?`<div class="fg">${cn(k).i} ${esc(cn(k).n)}</div>`+g.map(card).join(""):""}).join("")+r.filter(x=>!ord.includes(x.c)).map(card).join("")}
+  else list($("list"),r,cat?"الخدمة دي لسه مفيهاش بيانات، هتتضاف قريباً. تعرف حاجة؟ ابعتها من تبويب أضف خدمة.":"");
   list($("listf"),S.filter(x=>fav.has(x.n)),"لسه مضفتش حاجة للمفضلة. اضغط ☆ على أي خدمة وهتلاقيها هنا.");
 }
 const up=el=>{try{const h=document.querySelector(".hd").offsetHeight,y=el.getBoundingClientRect().top+window.scrollY-h-8;window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}catch(e){try{el.scrollIntoView()}catch(_){}}};
@@ -364,6 +375,7 @@ function show(v){
 }
 document.querySelector(".nav").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)};
 $("goEm").onclick=()=>show("em");
+$("emFlt").onclick=()=>{show("guide");zone="flt";cat="";draw();setTimeout(()=>up($("resw")),80)};
 $("zones").onclick=e=>{const b=e.target.closest(".zone");if(!b)return;const nz=b.dataset.z;if(scopeOf(nz)!==scopeOf(zone))cat=null;zone=nz;draw();setTimeout(()=>up($(cat===null?"b_cats":"resw")),80)};
 $("back").onclick=()=>{if($("q").value.trim())$("q").value="";else cat=null;draw();setTimeout(()=>up($("b_cats")),50)};
 $("cats").onclick=e=>{const b=e.target.closest(".cat");if(!b)return;cat=b.dataset.c;draw();setTimeout(()=>up($("resw")),80)};
@@ -389,7 +401,7 @@ tp.onclick=()=>{zone=null;cat=null;$("q").value="";draw();try{window.scrollTo({t
 draw();
 
 /* ===== تحميل البيانات من الجدول (CSV) ===== */
-const SCOPES={"داخل الحي":"in","مصلحة حكومية":"gov","خارج الحي":"out","جروب واتساب":"grp","مسجد":"mosq","مدرسة":"schl"};
+const SCOPES={"أعطال وشكاوى":"flt","داخل الحي":"in","مصلحة حكومية":"gov","خارج الحي":"out","جروب واتساب":"grp","مسجد":"mosq","مدرسة":"schl"};
 function parseCSV(t){
   t=t.replace(/^\uFEFF/,"");const rows=[];let r=[],f="",q=false;
   for(let i=0;i<t.length;i++){const ch=t[i];
