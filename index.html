@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b86c9">
+<script>try{var _t=localStorage.getItem("obour_theme");if(!_t)_t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.setAttribute("data-t",_t)}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -26,6 +27,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#eef3f8;--card:#fff;--card2:#f1f5f9;--ink:#0f1b28;--mut:#5b6b7c;--line:#d9e2ec;--brand:#0b86c9;--brand2:#dff1fc;--ok:#0b8f68;--red:#d63c3c;--gold:#b27800}
+html[data-t=dark]{color-scheme:dark;--bg:#0f1720;--card:#18222e;--card2:#1f2b39;--ink:#e8eef5;--mut:#9fb0c1;--line:#2c3a4a;--brand:#2a9bd8;--brand2:#173449;--ok:#35c493;--red:#ff6b6b;--gold:#e0b04a}
+html[data-t=dark] .fbcard{background:#16233a;border-color:#27406b}
+html[data-t=dark] .emnote{background:#33280f;border-color:#6b5320;color:#f0d7a0}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;line-height:1.6;padding-bottom:84px}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -45,6 +49,8 @@ a{color:inherit}
 .hd .sp{flex:1}
 .pill{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer}
 .pill.red{color:var(--red);border-color:var(--red)}
+#goEm{position:relative;transform:translateY(-8px);white-space:nowrap;flex:none}
+#dm{position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);width:44px;height:24px;font-size:16px;line-height:24px;text-align:center;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;background:none;border:0}
 </style>
 <style>
 .fbcard{display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:11px 12px;border:1px solid #d6e2fb;background:#f3f7ff;border-radius:16px;text-decoration:none;color:var(--ink)}
@@ -81,7 +87,7 @@ a{color:inherit}
 .zone.w3 b{font-size:12px;line-height:1.4}
 .zone b{display:block;font-size:13px}
 .zone span{font-size:10.5px;color:var(--mut)}
-.zone.alt span{font-size:9.5px;white-space:nowrap}
+.zone.alt span{font-size:9px;white-space:nowrap}
 .zone.alt:not(.on){border-right:5px solid #c0392b}
 .zone.on{background:var(--ink);color:var(--bg)}
 .zone.on span{color:var(--bg);opacity:.7}
@@ -293,7 +299,7 @@ const ZONES=[
 {k:"grp",n:"💬 جروبات الواتساب",d:"حسب التخصص",lab:"أدلة خاصة",all:1},
 {k:"mosq",n:"🕌 دليل المساجد",d:"كل مساجد الأحياء 13-14"},
 {k:"schl",n:"🎓 دليل المدارس",d:"مدارس الحي 14"},
-{k:"flt",n:"⚠️ أعطال وشكاوى",d:"طوارئ كهرباء · صيانة · شكاوى · شرطة",alt:1}
+{k:"flt",n:"⚠️ أعطال وشكاوى",d:"طوارئ كهرباء · صيانة · شرطة",alt:1}
 ];
 const scopeOf=z=>z==="gov"?"gov":z==="out"?"out":z==="grp"?"grp":z==="mosq"?"mosq":z==="schl"?"schl":z==="flt"?"flt":"in";
 const $=id=>document.getElementById(id),cn=k=>CATS.find(c=>c.k===k);
@@ -402,8 +408,15 @@ const chk=()=>{tp.classList.toggle("on",window.scrollY>350)};
 addEventListener("scroll",chk,{passive:true});chk();
 tp.onclick=()=>{zone=null;cat=null;$("q").value="";draw();try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){window.scrollTo(0,0)}};
 draw();
+(function(){const d=document.createElement("span");d.id="dm";d.setAttribute("role","button");d.setAttribute("aria-label","الوضع الداكن");$("goEm").appendChild(d);
+const mt=document.querySelector('meta[name=theme-color]');
+function ap(t){document.documentElement.setAttribute("data-t",t);d.textContent=t==="dark"?"☀️":"🌙";if(mt)mt.content=t==="dark"?"#0f1720":"#0b86c9"}
+ap(document.documentElement.getAttribute("data-t")||"light");
+d.onclick=e=>{e.stopPropagation();const t=document.documentElement.getAttribute("data-t")==="dark"?"light":"dark";ap(t);try{localStorage.setItem("obour_theme",t)}catch(_){}}})();
 
 /* ===== تحميل البيانات من الجدول (CSV) ===== */
+const ICONS=[["مطاعم|مطعم","🍽️"],["سجل مدني|السجل المدني","🪪"],["ضرائب","🧾"],["شهر عقاري","📜"],["مكتب العمل","💼"],["تامين","🛡️"],["طيور|جزار|دواجن|لحوم","🍗"],["اسواق|خضروات|خضار|فواكه","🥬"],["متاجر|متجر","💻"],["معاهد|ازهري|مدارس","🏫"],["مخبوزات|افران|فرن|مخبز","🥖"],["عيش","🍞"],["مواد بناء|تشطيب|بناء","🧱"],["كافيه|قهوه","☕"],["من البيت|منتجات منزليه","🏠"],["خدمات منزليه|تنظيف","🧹"],["خدمات عامه","🧩"],["شركه صيانه|صيانه","🛠️"],["خرائط|خريطه","🗺️"],["كورسات|دورات|تعليم","🎓"],["حضانه|اطفال","🧸"],["مدرس|دروس","👨‍🏫"],["مكتبه|كتب","📚"],["كهرباء","⚡"],["سباكه|مياه","🚰"],["تموين|مغسله","🧺"],["حلويات","🍰"],["ورد|هدايا","🎁"],["موبايل|الكترونيات","📱"],["تمريض|رعايه منزليه","🩺"],["ملابس","👕"]].map(([k,e])=>[k.split("|").map(norm),e]);
+function autoIcon(name){const t=norm(name);for(const [ks,e] of ICONS)if(ks.some(k=>t.includes(k)))return e;return "📌"}
 const SCOPES={"أعطال وشكاوى":"flt","داخل الحي":"in","مصلحة حكومية":"gov","خارج الحي":"out","جروب واتساب":"grp","مسجد":"mosq","مدرسة":"schl"};
 function parseCSV(t){
   t=t.replace(/^\uFEFF/,"");const rows=[];let r=[],f="",q=false;
@@ -432,7 +445,7 @@ function rowsToServices(rows){
     const n=g(r,"الاسم");if(!n)return;
     const cname=g(r,"التصنيف")||"أخرى";
     let c=byName[cname];
-    if(!c){c={k:"x_"+Object.keys(byName).length,i:"📌",n:cname};CATS.push(c);byName[cname]=c}
+    if(!c){const em=cname.match(/^(\p{Extended_Pictographic}\uFE0F?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*)\s*(.*)$/u);const nm=em&&em[2]?em[2]:cname;c={k:"x_"+Object.keys(byName).length,i:em&&em[2]?em[1]:autoIcon(cname),n:nm};CATS.push(c);byName[cname]=c;byName[nm]=c}
     const s=SCOPES[g(r,"النوع")]||"in";
     let a=g(r,"المنطقة")||"عام";if(a==="الحي 14")a="ح14";
     const st=g(r,"الحالة");
