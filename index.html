@@ -103,6 +103,28 @@ a{color:inherit}
 .res{display:flex;justify-content:space-between;align-items:baseline;margin:4px 2px 8px}
 .res h3{margin:0;font-size:18px;font-weight:800}
 .res span{color:var(--mut);font-size:12px}
+.zone.full{grid-column:1/-1}
+.zone.pr:not(.on){border-right:5px solid #0b8f68}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px}
+.pc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--brand2);border-radius:14px;padding:10px 14px}
+.pc-top small{display:block;color:var(--mut);font-size:12px}
+.pc-top b{font-size:20px;font-weight:800}
+.pc-cd{direction:ltr;font-size:26px;font-weight:800;color:var(--brand);letter-spacing:1px;font-variant-numeric:tabular-nums}
+.pc-sub{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mut);font-size:12px;margin:6px 2px 8px}
+.pc-h{font-weight:700;color:var(--brand);background:var(--brand2);border-radius:99px;padding:1px 10px;font-size:11.5px;white-space:nowrap}
+.pc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pc-c{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:6px 4px;text-align:center}
+.pc-c span{display:block;font-size:12px;color:var(--mut)}
+.pc-c b{display:block;font-size:16px;font-weight:800}
+.pc-c.nx{background:var(--brand);border-color:var(--brand);color:#fff}
+.pc-c.nx span{color:#e6f5ff}
+.pc-qb{width:100%;margin-top:8px;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:9px;font-weight:800;font-size:14px;cursor:pointer}
+.pc-q{display:none;text-align:center;padding:10px 0 2px}
+.pc-q.on{display:block}
+.pc-q svg{width:190px;height:190px}
+.pc-q p{margin:4px 0 0;font-size:13px;font-weight:700}
+.pc-q small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
+.pc-note{margin-top:8px;color:var(--mut);font-size:11px;text-align:center}
 </style>
 
 <section class="view on" id="v_guide">
@@ -299,9 +321,66 @@ const ZONES=[
 {k:"grp",n:"💬 جروبات الواتساب",d:"حسب التخصص",lab:"أدلة خاصة",all:1},
 {k:"mosq",n:"🕌 دليل المساجد",d:"كل مساجد الأحياء 13-14"},
 {k:"schl",n:"🎓 دليل المدارس",d:"مدارس الحي 14"},
-{k:"flt",n:"⚠️ أعطال وشكاوى",d:"طوارئ كهرباء · صيانة · شرطة",alt:1}
+{k:"flt",n:"⚠️ أعطال وشكاوى",d:"طوارئ كهرباء · صيانة · شرطة",alt:1},
+{k:"pray",n:"🕋 مواقيت الصلاة والقبلة",d:"",full:1,pr:1}
 ];
-const scopeOf=z=>z==="gov"?"gov":z==="out"?"out":z==="grp"?"grp":z==="mosq"?"mosq":z==="schl"?"schl":z==="flt"?"flt":"in";
+const scopeOf=z=>z==="gov"?"gov":z==="out"?"out":z==="grp"?"grp":z==="mosq"?"mosq":z==="schl"?"schl":z==="flt"?"flt":z==="pray"?"pray":"in";
+
+/* ===== مواقيت الصلاة والقبلة (حساب محلي – الهيئة المصرية العامة للمساحة) ===== */
+const PR={lat:30.19,lng:31.48,fajr:19.5,isha:17.5,adj:{fajr:1,sunrise:1,dhuhr:1,asr:2,maghrib:0,isha:2}};
+const PN=[["fajr","الفجر"],["sunrise","الشروق"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
+const _d2r=Math.PI/180,_fa=a=>((a%360)+360)%360,_fh=h=>((h%24)+24)%24;
+const _sin=a=>Math.sin(a*_d2r),_cos=a=>Math.cos(a*_d2r),_tan=a=>Math.tan(a*_d2r);
+const _asin=x=>Math.asin(x)/_d2r,_acos=x=>Math.acos(x)/_d2r,_atan2=(y,x)=>Math.atan2(y,x)/_d2r,_acot=x=>Math.atan(1/x)/_d2r;
+function _julian(y,m,d){if(m<=2){y-=1;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
+function _sun(jd){const D=jd-2451545.0,g=_fa(357.529+0.98560028*D),q=_fa(280.459+0.98564736*D),L=_fa(q+1.915*_sin(g)+0.020*_sin(2*g)),e=23.439-0.00000036*D,RA=_atan2(_cos(e)*_sin(L),_cos(L))/15;return{dec:_asin(_sin(e)*_sin(L)),eqt:q/15-_fh(RA)}}
+function prayDay(y,m,d){
+  const jd=_julian(y,m,d)-PR.lng/360,lat=PR.lat;
+  const mid=t=>_fh(12-_sun(jd+t).eqt);
+  const ang=(a,t,ccw)=>{const dec=_sun(jd+t).dec,x=(-_sin(a)-_sin(dec)*_sin(lat))/(_cos(dec)*_cos(lat));const h=_acos(Math.max(-1,Math.min(1,x)))/15;return mid(t)+(ccw?-h:h)};
+  const asr=(f,t)=>{const dec=_sun(jd+t).dec;return ang(-_acot(f+_tan(Math.abs(lat-dec))),t)};
+  const T={fajr:ang(PR.fajr,5/24,1),sunrise:ang(0.833,6/24,1),dhuhr:mid(12/24),asr:asr(1,13/24),maghrib:ang(0.833,18/24),isha:ang(PR.isha,18/24)};
+  const o={};for(const k in T){const u=T[k]-PR.lng/15+PR.adj[k]/60;o[k]=new Date(Date.UTC(y,m-1,d)+u*3600000)}
+  return o;
+}
+const _cf=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"});
+const _tf=new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Cairo",hour:"numeric",minute:"2-digit",hour12:true});
+const _wf=new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Cairo",weekday:"short"});
+const cairoYMD=dt=>_cf.format(dt).split("-").map(Number);
+function fmtT(dt){const p=_tf.formatToParts(dt),g=t=>(p.find(x=>x.type===t)||{}).value||"";return g("hour")+":"+g("minute")+" "+(g("dayPeriod")==="AM"?"ص":"م")}
+function prayNext(now){
+  const [y,m,d]=cairoYMD(now);let days=[prayDay(y,m,d)];
+  const names=PN.filter(p=>p[0]!=="sunrise");
+  const tm=new Date(Date.UTC(y,m-1,d)+864e5),[y2,m2,d2]=[tm.getUTCFullYear(),tm.getUTCMonth()+1,tm.getUTCDate()];
+  days.push(prayDay(y2,m2,d2));
+  for(const D of days)for(const [k,n] of names)if(D[k]>now)return{k,n,at:D[k],day:D===days[0]?days[0]:days[1],today:days[0]};
+  return{k:"fajr",n:"الفجر",at:days[1].fajr,day:days[1],today:days[0]};
+}
+function fmtLeft(ms,short){
+  const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),mi=Math.floor(s%3600/60);
+  const mn=n=>n===1?"دقيقة":n===2?"دقيقتين":n<=10?n+" دقائق":n+" دقيقة";
+  if(short){if(h>0)return "بعد "+(h===1?"ساعة":h===2?"ساعتين":h+" ساعات")+(mi?" و "+mn(mi):"");return mi>0?"بعد "+mn(mi):"بعد أقل من دقيقة"}
+  return [h,mi,s%60].map(x=>String(x).padStart(2,"0")).join(":");
+}
+function qiblaDeg(){const f1=PR.lat*_d2r,f2=21.4225*_d2r,dl=(39.8262-PR.lng)*_d2r;return _fa(Math.atan2(Math.sin(dl),Math.cos(f1)*Math.tan(f2)-Math.sin(f1)*Math.cos(dl))/_d2r)}
+function praySub(){const n=prayNext(new Date());return n.n+" "+fmtLeft(n.at-new Date(),1)+" · "+fmtT(n.at)}
+const _hf=new Intl.DateTimeFormat("ar-EG-u-ca-islamic-umalqura",{timeZone:"Africa/Cairo",weekday:"long",day:"numeric",month:"long",year:"numeric"});
+function hijri(dt){try{const p=_hf.formatToParts(dt),g=t=>(p.find(x=>x.type===t)||{}).value||"";return g("weekday")+" "+g("day")+" "+g("month")+" "+g("year")}catch(e){return ""}}
+let qOpen=false;
+function prayHTML(){
+  const now=new Date(),n=prayNext(now),T=n.today,q=Math.round(qiblaDeg());
+  const fri=_wf.format(now)==="Fri";
+  const cells=PN.map(([k,nm])=>`<div class="pc-c${k===n.k&&n.day===T?" nx":""}"><span>${k==="dhuhr"&&fri?"الجمعة":nm}</span><b>${fmtT(T[k])}</b></div>`).join("");
+  const dir=q>=112&&q<=158?"جنوب شرق":q>=158&&q<=202?"جنوب":q>=68&&q<112?"شرق":"—";
+  let ticks="";for(let i=0;i<36;i++){const a=i*10,big=i%9===0;ticks+=`<line x1="100" y1="${big?8:12}" x2="100" y2="${big?22:18}" stroke="currentColor" stroke-opacity="${big?.6:.25}" stroke-width="${big?2:1.5}" transform="rotate(${a} 100 100)"/>`}
+  const svg=`<svg viewBox="0 0 200 200" aria-label="اتجاه القبلة"><circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/>${ticks}<text x="100" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">N</text><g transform="rotate(${q} 100 100)"><path d="M100 58 L112 112 L100 102 L88 112 Z" fill="#0b8f68"/><text x="100" y="52" text-anchor="middle" font-size="22">🕋</text></g><circle cx="100" cy="100" r="5" fill="currentColor"/></svg>`;
+  return `<div class="pc"><div class="pc-top"><div><small>الصلاة القادمة${n.day===T?"":" (بكرة)"}</small><b>${n.n}</b></div><div class="pc-cd" data-cd>${fmtLeft(n.at-now)}</div></div>
+<div class="pc-sub"><span>اليوم · توقيت القاهرة</span><span class="pc-h">${hijri(now)}</span></div>
+<div class="pc-g">${cells}</div>
+<button class="pc-qb" id="qBtn">🧭 اتجاه القبلة</button>
+<div class="pc-q${qOpen?" on":""}" id="qBox">${svg}<p>القبلة ${q}° من الشمال (ناحية ${dir})</p><small>اجعل أعلى الموبايل ناحية الشمال بالبوصلة، وهتلاقي السهم يشاور على الكعبة</small></div>
+<div class="pc-note">مواقيت حسابية (طريقة الهيئة المصرية العامة للمساحة) قد تختلف دقيقة أو اتنين عن تقويم المسجد</div></div>`;
+}
 const $=id=>document.getElementById(id),cn=k=>CATS.find(c=>c.k===k);
 let zone=null,cat=null,fav=new Set();
 try{fav=new Set(JSON.parse(localStorage.getItem("fav")||"[]"))}catch(e){}
@@ -340,7 +419,7 @@ function card(x){
   return h+`</div></div>`;
 }
 function catGrid(el,scope,cur,filterFn){
-  const soon={in:["cars"],gov:[],out:[],grp:[],mosq:[],schl:[],flt:[]}[scope];
+  const soon={in:["cars"],gov:[],out:[],grp:[],mosq:[],schl:[],flt:[],pray:[]}[scope];
   const base=S.filter(x=>x.s===scope&&filterFn(x));
   let h=`<button class="cat ${cur===""?"on":""}" data-c=""><i>🔲</i>الكل<small class="n">${base.length}</small></button>`;
   CATS.forEach(c=>{
@@ -356,8 +435,8 @@ function list(el,rows,msgSoon){
 }
 function draw(){
   const q=$("q").value.trim();
-  if((zone==="mosq"||zone==="schl"||zone==="flt")&&cat===null)cat="";
-  $("zones").innerHTML=ZONES.map((z,i)=>(z.lab?`<div class="zl">${z.lab}</div>`:"")+`<button class="zone ${z.w3?"w3 ":""}${z.alt?"alt ":""}${zone===z.k?"on":""}" data-z="${z.k}"><b>${z.n}</b><span>${z.d}</span></button>`).join("");
+  if((zone==="mosq"||zone==="schl"||zone==="flt"||zone==="pray")&&cat===null)cat="";
+  $("zones").innerHTML=ZONES.map((z,i)=>(z.lab?`<div class="zl">${z.lab}</div>`:"")+`<button class="zone ${z.w3?"w3 ":""}${z.alt?"alt ":""}${z.full?"full ":""}${z.pr?"pr ":""}${zone===z.k?"on":""}" data-z="${z.k}"><b>${z.n}</b><span>${z.pr?praySub():z.d}</span></button>`).join("");
   const sc=scopeOf(zone),inSc=x=>zone===null?true:x.s===sc;
   catGrid($("cats"),sc,cat,x=>zoneOk(x)&&qOk(x));
   const z=ZONES.find(z=>z.k===(zone||""));
@@ -365,14 +444,16 @@ function draw(){
   $("b_cats").style.display=(zone!==null&&cat===null&&!q)?"":"none";
   $("resw").style.display=(cat!==null||q)?"":"none";
   const r=S.filter(x=>inSc(x)&&zoneOk(x)&&qOk(x)&&(!cat||x.c===cat));
-  $("rt").textContent=(zone==="mosq"?"دليل المساجد":zone==="schl"?"دليل المدارس":zone==="flt"?"أعطال وشكاوى":cat?cn(cat).n:"الخدمات")+" ("+r.length+")";
+  $("rt").textContent=(zone==="pray"?"مواقيت الصلاة والقبلة":zone==="mosq"?"دليل المساجد":zone==="schl"?"دليل المدارس":zone==="flt"?"أعطال وشكاوى":cat?cn(cat).n:"الخدمات")+(zone==="pray"?"":" ("+r.length+")");
   $("rs").textContent=(zone===null?"كل الخدمات":z.n);
   if(zone==="mosq"&&!q){const c=k=>r.filter(x=>x.st&&x.st[1]===k).length;$("rs").textContent="🟢 "+c("g")+" يعمل · 🟡 "+c("o")+" قريباً · 🔵 "+c("bl")+" تمهيد · 🔴 "+c("r")+" لم يبدأ"}
   if(zone==="schl"&&!q)$("rs").textContent=r.length+" مدارس في الحي 14";
-  $("back").style.display=((zone==="mosq"||zone==="schl"||zone==="flt")&&!q)?"none":"";
+  $("back").style.display=((zone==="mosq"||zone==="schl"||zone==="flt"||zone==="pray")&&!q)?"none":"";
   if(zone==="flt"&&!q)$("rs").textContent="اضغط على الرقم للاتصال مباشرة";
   if(zone==="flt"&&r.length){const ord=["flt1","flt3","flt2"];$("list").innerHTML=ord.map(k=>{const g=r.filter(x=>x.c===k);return g.length?`<div class="fg">${cn(k).i} ${esc(cn(k).n)}</div>`+g.map(card).join(""):""}).join("")+r.filter(x=>!ord.includes(x.c)).map(card).join("")}
   else list($("list"),r,cat?"الخدمة دي لسه مفيهاش بيانات، هتتضاف قريباً. تعرف حاجة؟ ابعتها من تبويب أضف خدمة.":"");
+  if(zone==="pray"&&!q){$("rs").textContent="حسب توقيت القاهرة";$("list").innerHTML=prayHTML()}
+  else if(zone==="mosq"&&!q)$("list").innerHTML=prayHTML()+$("list").innerHTML;
   list($("listf"),S.filter(x=>fav.has(x.n)),"لسه مضفتش حاجة للمفضلة. اضغط ☆ على أي خدمة وهتلاقيها هنا.");
 }
 const up=el=>{try{const h=document.querySelector(".hd").offsetHeight,y=el.getBoundingClientRect().top+window.scrollY-h-8;window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}catch(e){try{el.scrollIntoView()}catch(_){}}};
@@ -477,6 +558,13 @@ async function loadData(){
 }
 let _dp=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();_dp=e;$("inst").style.display="inline-block"});
 $("inst").onclick=async()=>{if(_dp){_dp.prompt();await _dp.userChoice;_dp=null;$("inst").style.display="none"}};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#qBtn");if(!b)return;qOpen=!qOpen;const bx=$("qBox");if(bx)bx.classList.toggle("on",qOpen)});
+let _pk="";
+setInterval(()=>{const n=prayNext(new Date()),k=n.k+n.at.getTime();
+  if(k!==_pk){_pk=k;draw()}
+  else{const l=fmtLeft(n.at-new Date());document.querySelectorAll("[data-cd]").forEach(el=>{if(el.textContent!==l)el.textContent=l});
+    const sp=document.querySelector('.zone[data-z="pray"] span');if(sp){const t=praySub();if(sp.textContent!==t)sp.textContent=t}}},1000);
+
 loadData();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 
