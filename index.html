@@ -134,6 +134,16 @@ a{color:inherit}
 .ann-act a,.ann-act button{display:block;width:100%;box-sizing:border-box;border-radius:12px;padding:11px;font-weight:800;font-size:15px;text-align:center;text-decoration:none;cursor:pointer;font-family:inherit}
 .ann-go{background:var(--brand);color:#fff;border:1px solid var(--brand)}
 .ann-ok{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.news{display:none;align-items:center;gap:8px;height:22px;margin:0 0 5px;padding:0 8px;border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);border-radius:10px;font-size:12px;cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y}
+.box.hasnews .news{display:flex}
+.box.hasnews .sub{margin-bottom:5px}
+.box.hasnews .search{padding-top:3px;padding-bottom:3px;font-size:14px}
+.news b{flex:none;color:var(--gold);font-weight:800}
+.news .nv{flex:1;min-width:0;overflow:hidden;white-space:nowrap;position:relative;height:100%}
+.news .nt{position:absolute;right:0;top:0;line-height:20px;white-space:nowrap;opacity:0;transition:opacity .45s ease;will-change:transform}
+.news .nt.on{opacity:1}
+.news.lk{cursor:pointer}
+.news .ng{flex:none;font-size:11px;opacity:.8}
 .pc-note{margin-top:10px;color:var(--mut);font-size:11px;text-align:center}
 </style>
 
@@ -141,6 +151,7 @@ a{color:inherit}
   <div class="box">
     <h2>منصتك لخدمات مدينتك</h2>
     <p class="sub">المحلات والخدمات اللي محتاجها قريبة منك في الحي 13 و 14</p>
+    <div class="news" id="news" role="status" aria-live="polite"><b>🔔 عاجل:</b><div class="nv"><span class="nt" id="nt"></span></div><span class="ng" id="ng"></span></div>
     <input class="search" id="q" type="search" placeholder="🔍 ابحث عن محل أو خدمة (مثال: صيدلية)">
   </div>
   <div class="box" id="b_zones">
@@ -524,9 +535,10 @@ function parsePhones(t){
 function rowsToServices(rows){
   const H=rows[0].map(v=>v.trim()),ix=n=>H.indexOf(n),g=(r,n)=>{const i=ix(n);return i<0?"":(r[i]||"").trim()};
   const byName={};CATS.forEach(c=>byName[c.n]=c);
-  const out=[];ANN=[];
+  const out=[];ANN=[];NEWS=[];
   rows.slice(1).forEach(r=>{
     const n=g(r,"الاسم");if(!n)return;
+    if(g(r,"النوع")==="عاجل"){const st1=g(r,"الحالة");if(!/مخفي|موقوف|إيقاف|🔴/.test(st1))NEWS.push({t:n,u:g(r,"رابط الجروب")||g(r,"رابط فيسبوك")});return}
     if(g(r,"النوع")==="إعلان"){const st0=g(r,"الحالة");if(!/مخفي|موقوف|إيقاف|🔴/.test(st0))ANN.push({t:n,x:g(r,"ملاحظة"),u:g(r,"رابط الجروب")||g(r,"رابط فيسبوك"),b:g(r,"المواعيد")});return}
     const cname=g(r,"التصنيف")||"أخرى";
     let c=byName[cname];
@@ -571,6 +583,38 @@ function showAnn(){
   document.addEventListener("keydown",kd);
   document.body.appendChild(bg);requestAnimationFrame(()=>{bg.classList.add("on");const x=bg.querySelector(".ann-x");x&&x.focus()});
 }
+
+/* ===== شريط الأخبار العاجلة (النوع = عاجل) ===== */
+let NEWS=[];
+const NW={i:0,t:[],paused:0,sig:""};
+function newsClear(){NW.t.forEach(clearTimeout);NW.t=[]}
+function newsStep(){
+  newsClear();if(!NEWS.length)return;
+  const el=$("nt"),box=$("news"),n=NEWS[NW.i%NEWS.length];
+  el.classList.remove("on");
+  NW.t.push(setTimeout(()=>{
+    el.style.transition="opacity .45s ease";el.style.transform="translateX(0)";el.textContent=n.t;
+    box.classList.toggle("lk",!!n.u);$("ng").textContent=NEWS.length>1?((NW.i%NEWS.length)+1)+"/"+NEWS.length:"";
+    requestAnimationFrame(()=>{el.classList.add("on");
+      const over=el.scrollWidth-el.parentNode.clientWidth;let hold=4500;
+      if(over>2){const d=over/60;NW.t.push(setTimeout(()=>{el.style.transition="transform "+d+"s linear, opacity .45s ease";el.style.transform="translateX("+over+"px)"},2500));hold=2500+d*1000+2000}
+      NW.t.push(setTimeout(()=>{if(NEWS.length>1||over>2){NW.i++;newsStep()}},hold))});
+  },NEWS.length>1||NW.i?450:0));
+}
+function newsInit(){
+  const box=$("news"),sig=NEWS.map(x=>x.t+x.u).join("|");
+  box.parentNode.classList.toggle("hasnews",NEWS.length>0);
+  if(!NEWS.length){newsClear();return}
+  if(sig===NW.sig)return;NW.sig=sig;NW.i=0;newsStep();
+}
+(function(){
+  const box=document.getElementById("news");if(!box)return;
+  const freeze=()=>{NW.paused=1;newsClear();const el=$("nt");el.style.transition="none";el.style.transform=getComputedStyle(el).transform};
+  const resume=()=>{if(!NW.paused)return;NW.paused=0;NW.t.push(setTimeout(()=>{NW.i++;newsStep()},3500))};
+  box.addEventListener("pointerdown",freeze);box.addEventListener("pointerup",resume);box.addEventListener("pointercancel",resume);box.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")resume()});
+  box.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")freeze()});
+  box.addEventListener("click",()=>{const n=NEWS[NW.i%NEWS.length];if(!n||!n.u)return;if(/^#/.test(n.u))goTo(n.u);else{const u=safeUrl(n.u);if(u)window.open(u,"_blank","noopener")}});
+})();
 async function loadData(){
   const cfg=window.CONFIG||{};
   const bust=u=>u+(u.includes("?")?"&":"?")+"_="+Date.now();
@@ -578,7 +622,7 @@ async function loadData(){
   const apply=txt=>{const rows=parseCSV(txt);if(rows.length<2)return false;
     S=rowsToServices(rows);S.forEach((x,i)=>x.id=i);
     $("f_c").innerHTML=CATS.filter(c=>!c.g).map(c=>`<option>${esc(c.i)} ${esc(c.n)}</option>`).join("")+"<option>أخرى</option>";
-    draw();if(!window._hashDone){window._hashDone=1;if(location.hash&&goTo(location.hash))return true}setTimeout(showAnn,700);return true};
+    newsInit();draw();if(!window._hashDone){window._hashDone=1;if(location.hash&&goTo(location.hash))return true}setTimeout(showAnn,700);return true};
   for(const u of tries){
     try{
       const res=await fetch(bust(u));if(!res.ok)continue;
