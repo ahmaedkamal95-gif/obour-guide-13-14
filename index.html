@@ -43,11 +43,12 @@ OneSignalDeferred.push(async function(OneSignal){
   try{await OneSignal.init({
     appId:"88cf2e14-c394-49d4-9984-51a40390394f",
     safari_web_id:"web.onesignal.auto.3fd215f3-eebf-45ec-a840-b342bc8d8df9",
-    serviceWorkerPath:"sw.js",
+    serviceWorkerPath:"obour-guide-13-14/sw.js",
     serviceWorkerParam:{scope:"/obour-guide-13-14/"},
     notifyButton:{enable:false},
     allowLocalhostAsSecureOrigin:true
-  })}catch(e){}
+  });window._OS=OneSignal}catch(e){window._osErr=String(e)}
+  try{if(window._paintPush)window._paintPush()}catch(e){}
 });
 </script>
 </head>
@@ -653,13 +654,20 @@ function newsInit(){
   function ask(){
     if(PV){card.querySelector("b").textContent="✅ تمام، هتوصلك التنبيهات";card.querySelector("p").textContent="(معاينة فقط: التفعيل الحقيقي بيشتغل على الموقع الأصلي)";card.querySelector(".pr").style.display="none";setTimeout(()=>card.classList.remove("on"),2500);return}
     window.OneSignalDeferred=window.OneSignalDeferred||[];
-    OneSignalDeferred.push(async function(OS){try{await OS.Notifications.requestPermission()}catch(e){}paint()});
+    let done=0;
+    OneSignalDeferred.push(async function(OS){
+      try{await OS.Notifications.requestPermission();if(OS.Notifications.permission)await OS.User.PushSubscription.optIn()}catch(e){}
+      done=1;paint()});
+    setTimeout(()=>{if(!done&&!window._OS){st.style.display="";st.textContent="خدمة التنبيهات لسه بتجهّز. جرّب تاني بعد شوية أو اتأكد من النت."}},5000);
   }
   function paint(){
     if(!sup)return;const p=perm();
-    if(p==="default"){btn.style.display="";st.style.display="none"}
+    if(p==="granted"&&!PV&&window._OS){let on=true;try{on=window._OS.User.PushSubscription.optedIn}catch(e){}
+      if(!on){btn.style.display="";st.style.display="none";return}}
+    if(p==="default"||(p==="granted"&&!PV&&window._OS&&false)){btn.style.display="";st.style.display="none"}
     else{btn.style.display="none";st.style.display="";st.textContent=p==="granted"?"✅ تنبيهات الحي العاجلة مفعّلة على جهازك.":"التنبيهات مقفولة من إعدادات المتصفح. لو حابب تفعّلها افتح إعدادات الموقع من المتصفح."}
   }
+  window._paintPush=paint;
   btn&&(btn.onclick=()=>{ask()});
   document.getElementById("pushGo").onclick=()=>{card.classList.remove("on");set("obour_push_dis",String(Date.now()));ask()};
   document.getElementById("pushNo").onclick=()=>{card.classList.remove("on");set("obour_push_dis",String(Date.now()))};
