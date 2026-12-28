@@ -36,6 +36,20 @@ button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+OneSignalDeferred.push(async function(OneSignal){
+  try{await OneSignal.init({
+    appId:"88cf2e14-c394-49d4-9984-51a40390394f",
+    safari_web_id:"web.onesignal.auto.3fd215f3-eebf-45ec-a840-b342bc8d8df9",
+    serviceWorkerPath:"sw.js",
+    serviceWorkerParam:{scope:"/obour-guide-13-14/"},
+    notifyButton:{enable:false},
+    allowLocalhostAsSecureOrigin:true
+  })}catch(e){}
+});
+</script>
 </head>
 <body>
 
@@ -146,6 +160,14 @@ a{color:inherit}
 .news .nt.on{opacity:1}
 .news.lk{cursor:pointer}
 .news .ng{flex:none;font-size:11px;opacity:.8}
+.pushc{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:60;max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:none}
+.pushc.on{display:block;animation:pcin .35s ease}
+@keyframes pcin{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.pushc b{display:block;font-size:14.5px;margin-bottom:2px}
+.pushc p{margin:0 0 10px;font-size:13px;color:var(--mut);line-height:1.6}
+.pushc .pr{display:flex;gap:8px}
+.pushc button{flex:1;border-radius:12px;padding:9px 10px;font:700 14px Cairo,system-ui;cursor:pointer;border:1px solid var(--line);background:var(--card2);color:var(--ink)}
+.pushc button.go{background:var(--brand);border-color:var(--brand);color:#fff}
 .pc-note{margin-top:10px;color:var(--mut);font-size:11px;text-align:center}
 </style>
 
@@ -263,6 +285,8 @@ a{color:inherit}
     <p class="sub">البيانات بتتجمع من الأهالي وممكن تتغير، راجع الرقم أو المواعيد قبل ما تروح. تعرف خدمة ناقصة؟ ابعتها من تبويب "أضف خدمة".</p>
     <p class="sub">📲 <b>تثبيت المنصة على موبايلك:</b> من Chrome اضغط ⋮ ثم "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية"، وهتلاقي أيقونة المنصة جنب تطبيقاتك.</p>
     <button class="btn" id="inst" style="display:none;margin:6px 0">📲 ثبّت المنصة الآن</button>
+    <button class="btn" id="pushBtn" style="display:none;margin:6px 0">🔔 فعّل تنبيهات الحي العاجلة</button>
+    <p class="sub" id="pushSt" style="display:none"></p>
     <a class="fbcard" href="https://www.facebook.com/share/g/1cYnbnWvb7/" target="_blank" rel="noopener"><span class="fbi">f</span><span class="fbt"><b>جروب اتحاد ملاك الياقوت · الفيروز · الواحة · الماسة</b><small>الصفحة الرسمية على فيسبوك – انضم وتابع آخر الأخبار</small></span><span class="fbg">انضمام ‹</span></a>
     <div style="text-align:center;margin:14px 0 6px"><img src="logo.png" alt="شعار مدينتنا الحبيبة" width="150" height="150" style="width:150px;height:150px;border-radius:50%;border:3px solid #d9b45a;box-shadow:0 4px 14px rgba(15,27,40,.18);background:#fff"></div>
     <p style="text-align:center;margin:10px 0 0;font-weight:800;color:var(--ink)">م. أيمن السيد</p>
@@ -282,6 +306,7 @@ a{color:inherit}
 #top{position:fixed;left:14px;bottom:86px;z-index:30;display:none;align-items:center;gap:4px;background:var(--brand);color:#fff;border:0;border-radius:99px;padding:9px 16px;font-weight:700;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
 #top.on{display:flex}
 </style>
+<div class="pushc" id="pushCard" role="dialog" aria-label="تنبيهات"><b>🔔 تحب توصلك تنبيهات الحي العاجلة؟</b><p>زي قطع المياه والكهرباء والصيانة. هتوصلك على موبايلك بس في الأخبار المهمة، وتقدر توقفها في أي وقت.</p><div class="pr"><button class="go" id="pushGo">تفعيل</button><button id="pushNo">مش دلوقتي</button></div></div>
 <button id="top" aria-label="العودة للأعلى">⬆️ للأعلى</button>
 <nav class="nav"><div>
   <button data-v="guide" class="on"><span>🧭</span>الدليل</button>
@@ -616,6 +641,32 @@ function newsInit(){
   box.addEventListener("pointerdown",freeze);box.addEventListener("pointerup",resume);box.addEventListener("pointercancel",resume);box.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")resume()});
   box.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")freeze()});
   box.addEventListener("click",()=>{const n=NEWS[NW.i%NEWS.length];if(!n||!n.u)return;if(/^#/.test(n.u))goTo(n.u);else{const u=safeUrl(n.u);if(u)window.open(u,"_blank","noopener")}});
+})();
+
+/* ===== تنبيهات الموبايل (OneSignal) ===== */
+(function(){
+  const PV=!!window.__PUSHPREVIEW;
+  const sup=PV||("Notification" in window&&"serviceWorker" in navigator);
+  const perm=()=>PV?"default":(("Notification" in window)?Notification.permission:"denied");
+  const card=document.getElementById("pushCard"),btn=document.getElementById("pushBtn"),st=document.getElementById("pushSt");
+  const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  function ask(){
+    if(PV){card.querySelector("b").textContent="✅ تمام، هتوصلك التنبيهات";card.querySelector("p").textContent="(معاينة فقط: التفعيل الحقيقي بيشتغل على الموقع الأصلي)";card.querySelector(".pr").style.display="none";setTimeout(()=>card.classList.remove("on"),2500);return}
+    window.OneSignalDeferred=window.OneSignalDeferred||[];
+    OneSignalDeferred.push(async function(OS){try{await OS.Notifications.requestPermission()}catch(e){}paint()});
+  }
+  function paint(){
+    if(!sup)return;const p=perm();
+    if(p==="default"){btn.style.display="";st.style.display="none"}
+    else{btn.style.display="none";st.style.display="";st.textContent=p==="granted"?"✅ تنبيهات الحي العاجلة مفعّلة على جهازك.":"التنبيهات مقفولة من إعدادات المتصفح. لو حابب تفعّلها افتح إعدادات الموقع من المتصفح."}
+  }
+  btn&&(btn.onclick=()=>{ask()});
+  document.getElementById("pushGo").onclick=()=>{card.classList.remove("on");set("obour_push_dis",String(Date.now()));ask()};
+  document.getElementById("pushNo").onclick=()=>{card.classList.remove("on");set("obour_push_dis",String(Date.now()))};
+  const n=(+get("obour_visits")||0)+1;set("obour_visits",String(n));
+  paint();
+  const dis=+get("obour_push_dis")||0,wait=14*864e5;
+  if(sup&&perm()==="default"&&(PV||n>=2)&&(PV||Date.now()-dis>wait)){setTimeout(()=>{if(!document.querySelector(".ann-bg"))card.classList.add("on");else{const t=setInterval(()=>{if(!document.querySelector(".ann-bg")){clearInterval(t);card.classList.add("on")}},1500)}},PV?2500:6000)}
 })();
 async function loadData(){
   const cfg=window.CONFIG||{};

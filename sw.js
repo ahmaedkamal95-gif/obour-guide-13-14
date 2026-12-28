@@ -1,3 +1,5 @@
+/* تنبيهات الموبايل (OneSignal) + تخزين نسخة من المنصة علشان تفتح حتى مع ضعف النت. */
+try{importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js")}catch(e){}
 /* يخزّن نسخة من المنصة علشان تفتح حتى مع ضعف النت. التحديثات بتوصل أول ما النت يرجع. */
 const CACHE="obour-v1";
 self.addEventListener("install",e=>{self.skipWaiting()});
