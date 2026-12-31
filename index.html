@@ -106,6 +106,20 @@ OneSignalDeferred.push(async function(OneSignal){
 .zone.alt:not(.on){border-right:5px solid #c0392b}
 .zone.on{background:var(--ink);color:var(--bg)}
 .zone.on span{color:var(--bg);opacity:.7}
+.cat.med{grid-column:span 2;background:rgba(18,184,134,.12);border-color:var(--ok);border-right:5px solid var(--ok)}
+.cat.med small:not(.n){font-size:10px;color:var(--mut)}
+.cat.med.on{background:var(--brand);border-color:var(--brand)}
+.medn{background:var(--card2);border:1px solid var(--line);border-right:5px solid var(--ok);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.7;color:var(--mut);margin-bottom:10px}
+.medn b{color:var(--ink)}
+.mm-bg{position:fixed;inset:0;z-index:9998;background:rgba(10,20,30,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}
+.mm-bg.on{opacity:1}
+.mm{background:var(--bg);color:var(--ink);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.3)}
+.mm h3{margin:0 0 4px;font-size:18px}
+.mm label{display:block;margin:10px 0 4px;font-size:13px;color:var(--mut)}
+.mm input[type=tel],.mm select{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.mm .ck{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13px;color:var(--ink)}
+.mm .ck input{margin-top:3px}
+.mm .btn[disabled]{opacity:.45;pointer-events:none}
 .grid3{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .cat{position:relative;min-height:50px;border:1px solid var(--line);background:var(--card);box-shadow:0 1px 3px rgba(15,27,40,.10);border-radius:12px;padding:5px 2px 4px;text-align:center;cursor:pointer;font-size:11px;font-weight:700;line-height:1.25;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .cat i{display:grid;place-items:center;width:24px;height:24px;margin:0 auto 1px;border-radius:8px;background:var(--brand2);font-style:normal;font-size:13px}
@@ -324,6 +338,7 @@ OneSignalDeferred.push(async function(OneSignal){
 <script>
 const MAP1="https://maps.app.goo.gl/Hhf4ckLPyJNee5VX9",LOC1="سنتر المهندس – بين عمارات 294 - 300 الياقوت";
 const CATS=[
+{k:"med",i:"🫁",n:"إعارة مستلزمات طبية",g:1},
 {k:"pharmacy",i:"💊",n:"صيدليات"},
 {k:"medical",i:"🩺",n:"طبي وعيادات"},
 {k:"market",i:"🛒",n:"تسوق وسوبر ماركت"},
@@ -460,7 +475,7 @@ function card(x){
   if(m)h+=`<a class="btn ghost sm" href="${m}" target="_blank" rel="noopener">🗺️ خريطة</a>`;
   {const ph=x.p.map(r=>r.split("|")[0]).slice(0,2).join(" - ");const tx=x.n+(ph?"\n📞 "+ph:"")+(x.ad?"\n📍 "+x.ad:"")+"\n\nمن منصة خدمات الأحياء 13-14:\n"+SHARE_URL;
   h+=`<a class="btn ghost sm" href="https://wa.me/?text=${encodeURIComponent(tx)}" target="_blank" rel="noopener">📤 شارك</a>`}
-  h+=`<a class="btn ghost sm" href="https://docs.google.com/forms/d/e/1FAIpQLSf7ri4C1qOGUatojK52qYJK_7gAMxeAtHZRjQtYY_WgM8BsXw/viewform?usp=pp_url&entry.2048039304=${encodeURIComponent(x.n)}" target="_blank" rel="noopener">✏️ بلّغ عن تعديل</a>`;
+  if(x.c==="med")h+=`<a class="btn ghost sm" href="https://docs.google.com/forms/d/e/1FAIpQLSf7ri4C1qOGUatojK52qYJK_7gAMxeAtHZRjQtYY_WgM8BsXw/viewform?usp=pp_url&entry.2048039304=${encodeURIComponent(x.n+" – "+x.a)}&entry.936339570=${encodeURIComponent("الجهاز اتعار أو غير متاح")}" target="_blank" rel="noopener">⚠️ تم الإعارة / غير متاح</a>`;else h+=`<a class="btn ghost sm" href="https://docs.google.com/forms/d/e/1FAIpQLSf7ri4C1qOGUatojK52qYJK_7gAMxeAtHZRjQtYY_WgM8BsXw/viewform?usp=pp_url&entry.2048039304=${encodeURIComponent(x.n)}" target="_blank" rel="noopener">✏️ بلّغ عن تعديل</a>`;
   if(!x.p.length&&!m&&!w&&!fb)h+=`<span class="k">لسه مفيش وسيلة تواصل</span>`;
   return h+`</div></div>`;
 }
@@ -470,6 +485,7 @@ function catGrid(el,scope,cur,filterFn){
   let h=`<button class="cat ${cur===""?"on":""}" data-c=""><i>🔲</i>الكل<small class="n">${base.length}</small></button>`;
   CATS.forEach(c=>{
     const n=base.filter(x=>x.c===c.k).length;
+    if(c.k==="med"){if(scope!=="in")return;h+=`<button class="cat med ${cur===c.k?"on":""}" data-c="med"><i>🫁</i>${c.n}<small class="n">${n||"جديد"}</small><small>أجهزة بين الجيران · مجانًا</small></button>`;return}
     const show=n||soon.includes(c.k);
     if(!show)return;
     h+=`<button class="cat ${cur===c.k?"on":""}" data-c="${c.k}"><i>${c.i}</i>${c.n}<small${n?' class="n"':""}>${n||"قريباً"}</small></button>`});
@@ -490,6 +506,7 @@ function draw(){
   $("b_cats").style.display=(zone!==null&&cat===null&&!q)?"":"none";
   $("resw").style.display=(cat!==null||q)?"":"none";
   const r=S.filter(x=>inSc(x)&&zoneOk(x)&&qOk(x)&&(!cat||x.c===cat));
+  if(cat==="med")r.sort((a,b)=>(a.st&&a.st[1]==="o"?1:0)-(b.st&&b.st[1]==="o"?1:0));
   $("rt").textContent=(zone==="pray"?"مواقيت الصلاة":zone==="mosq"?"دليل المساجد":zone==="schl"?"دليل المدارس":zone==="flt"?"أعطال وشكاوى":cat?cn(cat).n:"الخدمات")+(zone==="pray"?"":" ("+r.length+")");
   $("rs").textContent=(zone===null?"كل الخدمات":z.n);
   if(zone==="mosq"&&!q){const c=k=>r.filter(x=>x.st&&x.st[1]===k).length;$("rs").textContent="🟢 "+c("g")+" يعمل · 🟡 "+c("o")+" قريباً · 🔵 "+c("bl")+" تمهيد · 🔴 "+c("r")+" لم يبدأ"}
@@ -497,7 +514,8 @@ function draw(){
   $("back").style.display=((zone==="mosq"||zone==="schl"||zone==="flt"||zone==="pray")&&!q)?"none":"";
   if(zone==="flt"&&!q)$("rs").textContent="اضغط على الرقم للاتصال مباشرة";
   if(zone==="flt"&&r.length){const ord=["flt1","flt3","flt2"];$("list").innerHTML=ord.map(k=>{const g=r.filter(x=>x.c===k);return g.length?`<div class="fg">${cn(k).i} ${esc(cn(k).n)}</div>`+g.map(card).join(""):""}).join("")+r.filter(x=>!ord.includes(x.c)).map(card).join("")}
-  else list($("list"),r,cat?"الخدمة دي لسه مفيهاش بيانات، هتتضاف قريباً. تعرف حاجة؟ ابعتها من تبويب أضف خدمة.":"");
+  else list($("list"),r,cat==="med"?"لسه مفيش أجهزة معروضة. كن أول من يضيف جهازه 🤍":cat?"الخدمة دي لسه مفيهاش بيانات، هتتضاف قريباً. تعرف حاجة؟ ابعتها من تبويب أضف خدمة.":"");
+  if(cat==="med"&&!q)$("list").innerHTML=medHead()+$("list").innerHTML;
   if(zone==="pray"&&!q){$("rs").textContent="حسب توقيت القاهرة";$("list").innerHTML=prayHTML()}
   else if(zone==="mosq"&&!q)$("list").innerHTML=prayHTML()+$("list").innerHTML;
   list($("listf"),S.filter(x=>fav.has(x.n)),"لسه مضفتش حاجة للمفضلة. اضغط ☆ على أي خدمة وهتلاقيها هنا.");
@@ -578,6 +596,7 @@ function rowsToServices(rows){
     const s=SCOPES[g(r,"النوع")]||"in";
     let a=g(r,"المنطقة")||"عام";if(a==="الحي 14")a="ح14";
     const st=g(r,"الحالة");
+    if(/مخفي/.test(st))return;
     const o={n,c:c.k,s,a,p:parsePhones(g(r,"الأرقام")),ad:g(r,"العنوان"),h:g(r,"المواعيد"),note:g(r,"ملاحظة"),m:g(r,"رابط الخريطة"),w:g(r,"رابط الجروب"),fb:g(r,"رابط فيسبوك")};
     if(st){const col=st.includes("🟢")?"g":st.includes("🟡")?"o":st.includes("🔵")?"bl":st.includes("🔴")?"r":"bl";o.st=[st,col]}
     if(g(r,"توصيل")==="نعم")o.dl=1;
@@ -680,6 +699,10 @@ function newsInit(){
   const dis=+get("obour_push_dis")||0,wait=14*864e5;
   if(sup&&perm()==="default"&&(PV||n>=2)&&(PV||Date.now()-dis>wait)){setTimeout(()=>{if(!document.querySelector(".ann-bg"))card.classList.add("on");else{const t=setInterval(()=>{if(!document.querySelector(".ann-bg")){clearInterval(t);card.classList.add("on")}},1500)}},PV?2500:6000)}
 })();
+
+/* ===== قسم إعارة مستلزمات طبية بين الجيران ===== */
+function medHead(){return `<div class="medn"><b>تنويه:</b> المبادرة تطوعية ومجانية بين الجيران؛ يرجى التأكد من تعقيم الجهاز وصلاحيته واستخدامه تحت إشراف طبي. المنصة مجرد وسيلة تواصل ولا تتحمل مسؤولية الاستخدام، ولا تضمن توفر الجهاز، وليست بديلًا للإسعاف في الطوارئ.</div><p style="margin:0 0 12px"><a class="btn" href="https://forms.gle/a2rAsx1yxCHHoSKXA" target="_blank" rel="noopener" style="display:block;width:100%;box-sizing:border-box">➕ أضف جهازك</a></p>`}
+
 async function loadData(){
   const cfg=window.CONFIG||{};
   const bust=u=>u+(u.includes("?")?"&":"?")+"_="+Date.now();
