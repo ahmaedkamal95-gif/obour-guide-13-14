@@ -106,6 +106,13 @@ OneSignalDeferred.push(async function(OneSignal){
 .zone.alt:not(.on){border-right:5px solid #c0392b}
 .zone.on{background:var(--ink);color:var(--bg)}
 .zone.on span{color:var(--bg);opacity:.7}
+.cat.fun{background:var(--card2);border-color:#6b7480;border-right:5px solid #4b5563}
+.cat.fun i{background:#4b5563;color:#fff}
+.cat.fun small:not(.n){font-size:9.5px;color:var(--mut)}
+.cat.fun.on{background:#4b5563;border-color:#4b5563}
+.cat.fun.on i{background:rgba(255,255,255,.2)}
+.funn{background:var(--card2);border:1px solid var(--line);border-right:5px solid #4b5563;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.7;color:var(--mut);margin-bottom:12px}
+.funn b{color:var(--ink)}
 .cat.med{grid-column:span 2;background:rgba(18,184,134,.12);border-color:var(--ok);border-right:5px solid var(--ok)}
 .cat.med small:not(.n){font-size:10px;color:var(--mut)}
 .cat.med.on{background:var(--brand);border-color:var(--brand)}
@@ -339,6 +346,7 @@ OneSignalDeferred.push(async function(OneSignal){
 const MAP1="https://maps.app.goo.gl/Hhf4ckLPyJNee5VX9",LOC1="سنتر المهندس – بين عمارات 294 - 300 الياقوت";
 const CATS=[
 {k:"med",i:"🫁",n:"إعارة مستلزمات طبية",g:1},
+{k:"fun",i:"🕊️",n:"خدمات الجنائز",g:1},
 {k:"pharmacy",i:"💊",n:"صيدليات"},
 {k:"medical",i:"🩺",n:"طبي وعيادات"},
 {k:"market",i:"🛒",n:"تسوق وسوبر ماركت"},
@@ -485,6 +493,7 @@ function catGrid(el,scope,cur,filterFn){
   let h=`<button class="cat ${cur===""?"on":""}" data-c=""><i>🔲</i>الكل<small class="n">${base.length}</small></button>`;
   CATS.forEach(c=>{
     const n=base.filter(x=>x.c===c.k).length;
+    if(c.k==="fun"){if(scope!=="in")return;h+=`<button class="cat fun ${cur===c.k?"on":""}" data-c="fun"><i>🕊️</i>${c.n}<small class="n">${n||"جديد"}</small><small>مغاسل وأكفان</small></button>`;return}
     if(c.k==="med"){if(scope!=="in")return;h+=`<button class="cat med ${cur===c.k?"on":""}" data-c="med"><i>🫁</i>${c.n}<small class="n">${n||"جديد"}</small><small>أجهزة بين الجيران · مجانًا</small></button>`;return}
     const show=n||soon.includes(c.k);
     if(!show)return;
@@ -516,6 +525,7 @@ function draw(){
   if(zone==="flt"&&r.length){const ord=["flt1","flt3","flt2"];$("list").innerHTML=ord.map(k=>{const g=r.filter(x=>x.c===k);return g.length?`<div class="fg">${cn(k).i} ${esc(cn(k).n)}</div>`+g.map(card).join(""):""}).join("")+r.filter(x=>!ord.includes(x.c)).map(card).join("")}
   else list($("list"),r,cat==="med"?"لسه مفيش أجهزة معروضة. كن أول من يضيف جهازه 🤍":cat?"الخدمة دي لسه مفيهاش بيانات، هتتضاف قريباً. تعرف حاجة؟ ابعتها من تبويب أضف خدمة.":"");
   if(cat==="med"&&!q)$("list").innerHTML=medHead()+$("list").innerHTML;
+  if(cat==="fun"&&!q)$("list").innerHTML=`<div class="funn"><b>خدمات الجنائز:</b> تم بفضل الله توفير 3 مغاسل موتى و3 خشبات حمل لخدمة أهل الحي، وجارٍ توفير المزيد إن شاء الله. نسأل الله أن يجعله في ميزان حسنات كل من ساهم.</div>`+$("list").innerHTML;
   if(zone==="pray"&&!q){$("rs").textContent="حسب توقيت القاهرة";$("list").innerHTML=prayHTML()}
   else if(zone==="mosq"&&!q)$("list").innerHTML=prayHTML()+$("list").innerHTML;
   list($("listf"),S.filter(x=>fav.has(x.n)),"لسه مضفتش حاجة للمفضلة. اضغط ☆ على أي خدمة وهتلاقيها هنا.");
