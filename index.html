@@ -468,14 +468,14 @@ function card(x){
     if(x.note)h+=`<div>${esc(x.note).replace(/\n/g,"<br>")}</div>`;
     h+=`</div>`}
   h+=`<div class="acts">`;
-  x.p.forEach(raw=>{const [p,l,m]=raw.split("|");const lb=l?`<small style="direction:rtl">${esc(l)}</small>`:"";const pe=esc(p);if(m!=="w")h+=`<a class="btn" href="tel:${pe}">📞 اتصال${lb}<small>${pe}</small></a>`;if(isMob(p)&&m!=="c")h+=`<a class="btn wa" href="https://wa.me/2${pe}" target="_blank" rel="noopener">💬 واتساب${lb}<small>${pe}</small></a>`});
+  x.p.forEach(raw=>{const [p,l,m0]=raw.split("|");const med=x.c==="med";const m=med?(/واتساب فقط/.test(x.note||"")?"w":/اتصال فقط/.test(x.note||"")?"c":m0):m0;const lb=l?`<small style="direction:rtl">${esc(l)}</small>`:"";const pe=esc(p);if(m!=="w")h+=`<a class="btn" href="tel:${pe}">📞 اتصال${lb}${med?"":`<small>${pe}</small>`}</a>`;if(isMob(p)&&m!=="c")h+=`<a class="btn wa" href="https://wa.me/2${pe}" target="_blank" rel="noopener">💬 واتساب${lb}${med?"":`<small>${pe}</small>`}</a>`});
   const fb=safeUrl(x.fb),w=safeUrl(x.w),m=safeUrl(x.m);
   if(fb)h+=`<a class="btn ghost" href="${fb}" target="_blank" rel="noopener">📘 صفحة فيسبوك</a>`;
   if(w)h+=`<a class="btn wa" href="${w}" target="_blank" rel="noopener">💬 انضم للجروب</a>`;
   if(m)h+=`<a class="btn ghost sm" href="${m}" target="_blank" rel="noopener">🗺️ خريطة</a>`;
   {const ph=x.p.map(r=>r.split("|")[0]).slice(0,2).join(" - ");const tx=x.n+(ph?"\n📞 "+ph:"")+(x.ad?"\n📍 "+x.ad:"")+"\n\nمن منصة خدمات الأحياء 13-14:\n"+SHARE_URL;
   h+=`<a class="btn ghost sm" href="https://wa.me/?text=${encodeURIComponent(tx)}" target="_blank" rel="noopener">📤 شارك</a>`}
-  if(x.c==="med")h+=`<a class="btn ghost sm" href="https://docs.google.com/forms/d/e/1FAIpQLSf7ri4C1qOGUatojK52qYJK_7gAMxeAtHZRjQtYY_WgM8BsXw/viewform?usp=pp_url&entry.2048039304=${encodeURIComponent(x.n+" – "+x.a)}&entry.936339570=${encodeURIComponent("الجهاز اتعار أو غير متاح")}" target="_blank" rel="noopener">⚠️ تم الإعارة / غير متاح</a>`;else h+=`<a class="btn ghost sm" href="https://docs.google.com/forms/d/e/1FAIpQLSf7ri4C1qOGUatojK52qYJK_7gAMxeAtHZRjQtYY_WgM8BsXw/viewform?usp=pp_url&entry.2048039304=${encodeURIComponent(x.n)}" target="_blank" rel="noopener">✏️ بلّغ عن تعديل</a>`;
+  if(x.c==="med")h+=`<a class="btn ghost sm" href="https://docs.google.com/forms/d/e/1FAIpQLSf7ri4C1qOGUatojK52qYJK_7gAMxeAtHZRjQtYY_WgM8BsXw/viewform?usp=pp_url&entry.2048039304=${encodeURIComponent(x.n+" – "+x.a)}&entry.936339570=${encodeURIComponent("الجهاز اتعار أو غير متاح")}" target="_blank" rel="noopener">✏️ حدّث حالة الجهاز</a>`;else h+=`<a class="btn ghost sm" href="https://docs.google.com/forms/d/e/1FAIpQLSf7ri4C1qOGUatojK52qYJK_7gAMxeAtHZRjQtYY_WgM8BsXw/viewform?usp=pp_url&entry.2048039304=${encodeURIComponent(x.n)}" target="_blank" rel="noopener">✏️ بلّغ عن تعديل</a>`;
   if(!x.p.length&&!m&&!w&&!fb)h+=`<span class="k">لسه مفيش وسيلة تواصل</span>`;
   return h+`</div></div>`;
 }
