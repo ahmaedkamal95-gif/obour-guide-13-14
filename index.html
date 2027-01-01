@@ -312,6 +312,7 @@ OneSignalDeferred.push(async function(OneSignal){
     <button class="btn" id="inst" style="display:none;margin:6px 0">📲 ثبّت المنصة الآن</button>
     <button class="btn" id="pushBtn" style="display:none;margin:6px 0">🔔 فعّل تنبيهات الحي العاجلة</button>
     <p class="sub" id="pushSt" style="display:none"></p>
+    <a class="msgc" id="msgc" href="https://forms.gle/jWJWkkXdj6CeQg55A" target="_blank" rel="noopener"><b>💬 راسلنا</b><small>رأيك يهمنا.. ابعت اقتراح أو طلب أو ملاحظة، ونقرأها بنفسنا.</small><span>✉️ ابعت رسالتك</span><i>رقمك يظهر للإدارة فقط ولا يُنشر</i></a>
     <a class="fbcard" href="https://www.facebook.com/share/g/1cYnbnWvb7/" target="_blank" rel="noopener"><span class="fbi">f</span><span class="fbt"><b>جروب اتحاد ملاك الياقوت · الفيروز · الواحة · الماسة</b><small>الصفحة الرسمية على فيسبوك – انضم وتابع آخر الأخبار</small></span><span class="fbg">انضمام ‹</span></a>
     <div style="text-align:center;margin:14px 0 6px"><img src="logo.png" alt="شعار مدينتنا الحبيبة" width="150" height="150" style="width:150px;height:150px;border-radius:50%;border:3px solid #d9b45a;box-shadow:0 4px 14px rgba(15,27,40,.18);background:#fff"></div>
     <p style="text-align:center;margin:10px 0 0;font-weight:800;color:var(--ink)">م. أيمن السيد</p>
@@ -319,6 +320,13 @@ OneSignalDeferred.push(async function(OneSignal){
 </section>
 </div>
 
+<style>
+.msgc{display:block;margin:10px 0;padding:9px 12px;border:1.5px solid var(--brand);border-radius:14px;background:var(--brand2);text-decoration:none;color:var(--ink)}
+.msgc b{display:block;font-size:14px;color:var(--brand)}
+.msgc small{display:block;margin:2px 0 7px;font-size:12px;color:var(--mut);line-height:1.5}
+.msgc span{display:block;text-align:center;background:var(--brand);color:#fff;border-radius:10px;padding:7px;font-weight:800;font-size:13px}
+.msgc i{display:block;margin-top:5px;font-style:normal;font-size:11px;color:var(--mut);text-align:center}
+</style>
 <style>
 .nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);z-index:20}
 .nav div{max-width:520px;margin:0 auto;display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
