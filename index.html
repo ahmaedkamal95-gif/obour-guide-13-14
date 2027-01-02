@@ -106,7 +106,11 @@ html[data-t=dark] .zn{color:#e8eef5}html[data-t=dark] .zn a{color:#7fd0ff}
 .zone[data-z="الواحة"] b,.zone[data-z="الياقوت"] b,.zone[data-z="الفيروز"] b,.zone[data-z="الماسة"] b,.zone[data-z="اللؤلؤة"] b{line-height:1.3}
 .zone[data-z="الواحة"] span,.zone[data-z="الياقوت"] span,.zone[data-z="الفيروز"] span,.zone[data-z="الماسة"] span,.zone[data-z="اللؤلؤة"] span{line-height:1.2}
 .zone[data-z="الفيروز"] span,.zone[data-z="الماسة"] span,.zone[data-z="اللؤلؤة"] span{font-size:9.5px;white-space:nowrap}
-.zone:first-child{grid-column:1/-1}
+#zones>.zone:first-child{grid-column:1/-1}
+.zb{padding:5px 10px 6px;margin-bottom:6px;box-shadow:0 1px 3px rgba(20,40,60,.07)}
+.zb h2{margin:0 0 4px 2px}
+.zb h2.zh{font-size:14px}
+.rd{margin-top:8px !important}
 .zone{grid-column:span 3;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:6px 10px;text-align:right;cursor:pointer}
 .zone.w3{grid-column:span 2;padding:6px 8px}
 .zone.w3 b{font-size:12px;line-height:1.4}
@@ -210,9 +214,10 @@ html[data-t=dark] .zn{color:#e8eef5}html[data-t=dark] .zn a{color:#7fd0ff}
     <div class="news" id="news" role="status" aria-live="polite"><b>🔔 عاجل:</b><div class="nv"><span class="nt" id="nt"></span></div><span class="ng" id="ng"></span></div>
     <div class="sw"><input class="search" id="q" type="search" placeholder="اكتب أو قول اللي محتاجه: الخلاط فاصل، عايز حلاق"><button type="button" class="mic" id="qmic" aria-label="بحث بالصوت">🎤</button></div>
   </div>
-  <div class="box" id="b_zones">
-    <h2>اختار المنطقة</h2>
-    <div class="zones" id="zones"></div>
+  <div id="b_zones">
+    <div class="box zb"><h2>اختار المنطقة</h2><div class="zones" id="zones"></div></div>
+    <div class="box zb"><h2 class="zh">خدمات محتاجها برا الحي</h2><div class="zones" id="zones2"></div></div>
+    <div class="box zb"><h2 class="zh">أقسام تهمك</h2><div class="zones" id="zones3"></div></div>
   </div>
   <div id="rdcard" class="rd">
   <div class="rd-i"></div>
@@ -857,7 +862,8 @@ function draw(){
   const q=$("q").value.trim();
   if(q)$("b_zones").before($("resw"));else $("b_cats").after($("resw"));
   if((zone==="mosq"||zone==="schl"||zone==="flt"||zone==="pray")&&cat===null)cat="";
-  $("zones").innerHTML=ZONES.map((z,i)=>(z.lab?`<div class="zl${z.lb?" zl2":""}">${z.lab}</div>`:"")+`<button class="zone ${z.ou?"ou ":""}${z.w3?"w3 ":""}${z.alt?"alt ":""}${z.full?"full ":""}${z.pr?"pr ":""}${zone===z.k?"on":""}" data-z="${z.k}"><b>${z.n}</b><span>${z.pr?praySub():z.d}</span></button>`).join("");
+  const zb=ZONES.map((z,i)=>`<button class="zone ${z.ou?"ou ":""}${z.w3?"w3 ":""}${z.alt?"alt ":""}${z.full?"full ":""}${z.pr?"pr ":""}${zone===z.k?"on":""}" data-z="${z.k}"><b>${z.n}</b><span>${z.pr?praySub():z.d}</span></button>`);
+  $("zones").innerHTML=zb.slice(0,6).join("");$("zones2").innerHTML=zb.slice(6,8).join("");$("zones3").innerHTML=zb.slice(8).join("");
   const sc=scopeOf(zone),inSc=x=>zone===null?true:x.s===sc;
   catGrid($("cats"),sc,cat,x=>zoneOk(x)&&qOk(x));
   const z=ZONES.find(z=>z.k===(zone||""));
@@ -891,7 +897,7 @@ document.querySelector(".nav").onclick=e=>{const b=e.target.closest("button");if
 $("goEm").onclick=()=>show("em");
 $("emFlt").onclick=()=>{show("guide");zone="flt";cat="";draw();setTimeout(()=>up($("resw")),80)};
 document.addEventListener("click",e=>{const a=e.target.closest("#zinner");if(a){e.preventDefault();zone="";cat=null;draw();setTimeout(()=>up($("b_cats")),80)}});
-$("zones").onclick=e=>{const b=e.target.closest(".zone");if(!b)return;const nz=b.dataset.z;if(scopeOf(nz)!==scopeOf(zone))cat=null;zone=nz;draw();setTimeout(()=>up($(cat===null?"b_cats":"resw")),80)};
+$("b_zones").onclick=e=>{const b=e.target.closest(".zone");if(!b)return;const nz=b.dataset.z;if(scopeOf(nz)!==scopeOf(zone))cat=null;zone=nz;draw();setTimeout(()=>up($(cat===null?"b_cats":"resw")),80)};
 $("back").onclick=()=>{if($("q").value.trim())$("q").value="";else cat=null;draw();setTimeout(()=>up($("b_cats")),50)};
 $("cats").onclick=e=>{const b=e.target.closest(".cat");if(!b)return;cat=b.dataset.c;draw();setTimeout(()=>up($("resw")),80)};
 document.addEventListener("click",e=>{const v=e.target.dataset&&e.target.dataset.f;if(v===undefined||v==="")return;const k=(S[+v]||{}).n;if(k===undefined)return;fav.has(k)?fav.delete(k):fav.add(k);saveFav();draw()});
