@@ -198,7 +198,7 @@ OneSignalDeferred.push(async function(OneSignal){
     <h2>منصتك لخدمات مدينتك</h2>
     <p class="sub">المحلات والخدمات اللي محتاجها قريبة منك في الحي 13 و 14</p>
     <div class="news" id="news" role="status" aria-live="polite"><b>🔔 عاجل:</b><div class="nv"><span class="nt" id="nt"></span></div><span class="ng" id="ng"></span></div>
-    <input class="search" id="q" type="search" placeholder="🔍 ابحث عن محل أو خدمة (مثال: صيدلية)">
+    <div class="sw"><input class="search" id="q" type="search" placeholder="اكتب أو قول اللي محتاجه: الخلاط فاصل، عايز حلاق"><button type="button" class="mic" id="qmic" aria-label="بحث بالصوت">🎤</button></div>
   </div>
   <div class="box" id="b_zones">
     <h2><span class="num">1</span> اختار المنطقة</h2>
@@ -340,6 +340,64 @@ OneSignalDeferred.push(async function(OneSignal){
 #top.on{display:flex}
 </style>
 <div class="pushc" id="pushCard" role="dialog" aria-label="تنبيهات"><b>🔔 تحب توصلك تنبيهات الحي العاجلة؟</b><p>زي قطع المياه والكهرباء والصيانة. هتوصلك على موبايلك بس في الأخبار المهمة، وتقدر توقفها في أي وقت.</p><div class="pr"><button class="go" id="pushGo">تفعيل</button><button id="pushNo">مش دلوقتي</button></div></div>
+<style>
+.sw{position:relative}
+.sw .search{padding-left:48px}
+.mic{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:var(--brand2);color:var(--brand);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mic.rec{background:var(--red);color:#fff;animation:mp 1s infinite}
+@keyframes mp{50%{box-shadow:0 0 0 8px rgba(214,60,60,.2)}}
+.sw .search::placeholder{font-size:11.5px}.sw .search{padding-right:10px;padding-left:46px;font-size:14px}
+#top{left:auto!important;right:14px}
+#btfab{position:fixed;left:14px;bottom:86px;z-index:31;width:54px;height:54px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:26px;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#bttip{position:fixed;left:14px;bottom:148px;z-index:31;background:var(--card);color:var(--ink);border:1px solid var(--brand);border-radius:14px 14px 14px 4px;padding:7px 12px;font-size:12.5px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:190px;line-height:1.5;cursor:pointer}
+#bttip.off,#btfab.off{display:none}
+.bt-bg,.mm-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:80;display:none}
+.bt-bg.on,.mm-bg.on{display:block}
+.bt{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;height:80vh;background:var(--card);border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.bt-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.bt-h .av{width:38px;height:38px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px}
+.bt-h b{font-size:15px}.bt-h small{color:var(--mut);font-size:12px;display:block}
+.bt-h button{margin-right:auto;border:0;background:none;font-size:24px;color:var(--mut);cursor:pointer}
+.bt-b{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:9px}
+.bm{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.7;background:var(--card2);align-self:flex-start;border:1px solid var(--line)}
+.bm.me{align-self:flex-end;background:var(--brand2);border-color:transparent}
+.bm .bb{display:inline-block;margin:6px 4px 0 0;padding:6px 12px;border-radius:10px;border:1px solid var(--brand);background:var(--card);color:var(--brand);font:700 13px Cairo,system-ui;cursor:pointer}
+.bc{margin-top:8px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.bc b{display:block;font-size:14px}.bc small{color:var(--mut);font-size:12px}
+.bc .ba{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.bc .ba a{padding:6px 11px;border-radius:9px;background:var(--brand);color:#fff;text-decoration:none;font-size:12.5px;font-weight:700}
+.bc .ba a.g{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.bt-n{padding:4px 14px 0;font-size:11px;color:var(--mut);text-align:center}
+.bt-f{display:flex;gap:8px;align-items:center;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+.bt-f input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card2);border-radius:22px;padding:10px 14px;font-size:15px;color:var(--ink)}
+.bt-f .mic{position:static;transform:none;flex:none}
+.bt-f .sd{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:18px;cursor:pointer}
+.mm{position:absolute;left:12px;right:12px;top:50%;transform:translateY(-50%);max-width:480px;margin:0 auto;max-height:90vh;overflow:auto;background:var(--card);border-radius:20px;padding:16px}
+.mm h3{margin:0 0 10px;font-size:17px}
+.mm label{display:block;margin:10px 0 4px;font-size:13px;font-weight:700;color:var(--mut)}
+.mm input[type=text],.mm input[type=tel],.mm select,.mm textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:12px;padding:10px 12px;font:15px Cairo,system-ui}
+.mm textarea{min-height:96px;resize:vertical}
+.mm .tp{display:flex;flex-wrap:wrap;gap:6px}
+.mm .tp button{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:20px;padding:7px 12px;font:700 13px Cairo,system-ui;cursor:pointer}
+.mm .tp button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.mm .ck{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:12.5px;line-height:1.6;color:var(--mut)}
+.mm .sub2{margin:4px 0 0;font-size:11.5px;color:var(--mut)}
+.mm .go{display:block;width:100%;margin-top:14px;border:0;border-radius:13px;padding:12px;background:var(--brand);color:#fff;font:800 15px Cairo,system-ui;cursor:pointer}
+.mm .go[disabled]{opacity:.6}
+.mm .x{float:left;border:1px solid var(--line);background:var(--card);border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer;color:var(--ink)}
+.mm .err{color:var(--red);font-size:13px;margin-top:8px}
+.mm .ok{text-align:center;padding:8px 0}
+.mm .ok .no{display:inline-block;margin:8px 0;padding:8px 16px;border-radius:12px;background:var(--brand2);font:800 19px monospace;letter-spacing:1px;direction:ltr}
+</style>
+<button id="btfab" aria-label="المساعد">💬</button>
+<div id="bttip" role="button">محتاج مساعدة؟ أنا هنا 👋</div>
+<div class="bt-bg" id="btbg" role="dialog" aria-modal="true" aria-label="المساعد"><div class="bt">
+<div class="bt-h"><div class="av">💬</div><div><b>عون</b><small>مساعدك في دليل الحي</small></div><button id="btx" aria-label="إغلاق">×</button></div>
+<div class="bt-b" id="btb"></div>
+<div class="bt-n">الأرقام والمواعيد من الدليل، ولو لقيت حاجة غلط قولنا.</div>
+<div class="bt-f"><input id="bti" type="text" placeholder="اكتب أو اتكلم" autocomplete="off"><button class="mic" id="btmic" type="button" aria-label="صوت">🎤</button><button class="sd" id="btsd" aria-label="إرسال">➤</button></div>
+</div></div>
+<div class="mm-bg" id="mmbg" role="dialog" aria-modal="true" aria-label="راسلنا"><div class="mm" id="mm"></div></div>
 <button id="top" aria-label="العودة للأعلى">⬆️ للأعلى</button>
 <nav class="nav"><div>
   <button data-v="guide" class="on"><span>🧭</span>الدليل</button>
@@ -403,7 +461,7 @@ const ZONES=[
 {k:"out",n:"خدمات خارج الحي",d:"مستشفيات · مطاعم · أسواق"},
 {k:"grp",n:"💬 جروبات الواتساب",d:"حسب التخصص",lab:"أدلة خاصة",all:1},
 {k:"mosq",n:"🕌 دليل المساجد",d:"كل مساجد الأحياء 13-14"},
-{k:"schl",n:"🎓 دليل المدارس",d:"مدارس الحي 14"},
+{k:"schl",n:"🎓 دليل المدارس",d:"مدارس الحي 13 و14"},
 {k:"flt",n:"⚠️ أعطال وشكاوى",d:"طوارئ كهرباء · صيانة · شرطة",alt:1},
 {k:"pray",n:"🕋 مواقيت الصلاة",d:"",full:1,pr:1}
 ];
@@ -527,7 +585,7 @@ function draw(){
   $("rt").textContent=(zone==="pray"?"مواقيت الصلاة":zone==="mosq"?"دليل المساجد":zone==="schl"?"دليل المدارس":zone==="flt"?"أعطال وشكاوى":cat?cn(cat).n:"الخدمات")+(zone==="pray"?"":" ("+r.length+")");
   $("rs").textContent=(zone===null?"كل الخدمات":z.n);
   if(zone==="mosq"&&!q){const c=k=>r.filter(x=>x.st&&x.st[1]===k).length;$("rs").textContent="🟢 "+c("g")+" يعمل · 🟡 "+c("o")+" قريباً · 🔵 "+c("bl")+" تمهيد · 🔴 "+c("r")+" لم يبدأ"}
-  if(zone==="schl"&&!q)$("rs").textContent=r.length+" مدارس في الحي 14";
+  if(zone==="schl"&&!q)$("rs").textContent=r.length+" مدارس في الحي 13 و14";
   $("back").style.display=((zone==="mosq"||zone==="schl"||zone==="flt"||zone==="pray")&&!q)?"none":"";
   if(zone==="flt"&&!q)$("rs").textContent="اضغط على الرقم للاتصال مباشرة";
   if(zone==="flt"&&r.length){const ord=["flt1","flt3","flt2"];$("list").innerHTML=ord.map(k=>{const g=r.filter(x=>x.c===k);return g.length?`<div class="fg">${cn(k).i} ${esc(cn(k).n)}</div>`+g.map(card).join(""):""}).join("")+r.filter(x=>!ord.includes(x.c)).map(card).join("")}
@@ -760,6 +818,130 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.s
   box.innerHTML='<h2>➕ أضف خدمة</h2><p class="sub">عندك محل أو خدمة أو جهة ناقصة، أو مسؤول عن خدمة وعايز تحدّث بياناتها؟ املأ النموذج، والطلب بيوصل لمسؤول المنصة مباشرة ويتراجع قبل ما يظهر.</p><p style="margin:16px 0 4px"><a class="btn" target="_blank" rel="noopener" href="'+u.replace(/"/g,"")+'">📝 افتح نموذج إضافة الخدمة</a></p><p class="sub" style="margin-top:10px">هتحتاج: اسم الخدمة، التصنيف، المنطقة، ورقم المسؤول.</p>';
 })();
 
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+/* ---------- البحث: مرادفات وعامية ---------- */
+const SYN=[["حلاق","حلاقه","كوافير","صالون","تجميل","شعر","باربر"],["دش","ستالايت","ريسيفر","صيانه","صنايعي"],["خلاط","مكواه","مكنسه","سخان","مروحه","اجهزه","صيانه"],["سباك","سباكه","مواسير","تسريب","حنفيه","صيانه"],["كهربائي","كهربا","كهرباء","نور","صيانه"],["نجار","نجاره","دولاب","مطبخ","صيانه"],["مكيف","تكييف","تكيف","تبريد","ثلاجه","غساله","صيانه"],["صيدليه","دوا","دواء","علاج","ادويه"],["دكتور","دكتوره","طبيب","عياده","طب","مستشفي","مستوصف"],["مطعم","اكل","وجبات","فطار","غدا","عشا","شاورما","كشري","بيتزا","برجر","فراخ"],["فرن","عيش","خبز","مخبز","افران"],["سوبر","ماركت","بقاله","بقال","سوق","تسوق","هايبر"],["انبوبه","بوتاجاز","غاز","انابيب"],["مسجد","جامع","صلاه","اذان"],["مدرسه","مدارس","حضانه","تعليم"],["سياره","عربيه","ميكانيكي","ورشه","كاوتش"],["مياه","ميه","مويه"],["شرطه","قسم","بوليس"],["اسعاف","طوارئ"]].map(g=>g.map(norm));
+const STOP=new Set(["عايز","عاوز","محتاج","محتاجه","ابحث","دور","لي","ليا","في","فين","اين","عن","من","علي","لو","سمحت","ممكن","فاصل","بايظ","عطلان","خربان","وقف","شغال","مش","ازاي","اقرب","قريب","حد","يعرف","رقم","ابغي","ياريت","انا","بتاع","اللي","ده","دي","عندكم","في"].map(norm));
+const syn=t=>{const o=[];SYN.forEach(g=>{if(g.some(w=>w===t||(t.length>=3&&(w.startsWith(t)||t.startsWith(w)))))g.forEach(w=>o.push(w))});return o};
+const toks=q=>norm(q).split(/\s+/).map(t=>{const r=t.replace(/^(وال|بال|لل|ال)/,"");return r.length>=2?r:t}).filter(t=>t.length>1&&!STOP.has(t));
+window.matchQ=function(x,q0){
+  const q=norm(String(q0||"").trim());if(!q)return true;
+  const hay=norm(x.n+" "+(x.ad||"")+" "+(x.note||"")+" "+cn(x.c).n+" "+x.p.join(" "));
+  if(hay.includes(q))return true;
+  const t=toks(q0);if(!t.length)return false;
+  return t.every(w=>hay.includes(w)||syn(w).some(s=>hay.includes(s)));
+};
+window.qOk=x=>window.matchQ(x,$("q").value);
+/* ---------- الصوت ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const toast=m=>{let t=$("vtoast");if(!t){t=document.createElement("div");t.id="vtoast";t.style.cssText="position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:12px;font-size:13px;z-index:120;max-width:86%;text-align:center";document.body.appendChild(t)}t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",3200)};
+function listen(btn,cb){
+  if(!SR)return;
+  if(btn._r){try{btn._r.stop()}catch(e){}return}
+  const r=new SR();r.lang="ar-EG";r.interimResults=false;r.maxAlternatives=1;btn._r=r;
+  btn.classList.add("rec");toast("🎙️ بسمعك.. اتكلم دلوقتي");
+  r.onresult=e=>{const t=(e.results[0]&&e.results[0][0]&&e.results[0][0].transcript)||"";if(t)cb(t.trim())};
+  r.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed")toast("اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح");else if(e.error==="no-speech")toast("ما سمعتش حاجة، جرّب تاني");else toast("الميكروفون مش شغال دلوقتي، اكتب بدل ما تتكلم")};
+  r.onend=()=>{btn.classList.remove("rec");btn._r=null};
+  try{r.start()}catch(e){btn.classList.remove("rec");btn._r=null}
+}
+if(!SR){["qmic","btmic"].forEach(i=>{const b=$(i);if(b)b.style.display="none"});$("q").placeholder="اكتب اللي محتاجه: الخلاط فاصل، عايز حلاق"}
+$("qmic").onclick=()=>listen($("qmic"),t=>{$("q").value=t;$("q").oninput&&$("q").oninput();try{$("q").scrollIntoView({block:"center"})}catch(e){}});
+/* ---------- المساعد ---------- */
+const bb=$("btb");
+const addM=(h,me)=>{const d=document.createElement("div");d.className="bm"+(me?" me":"");d.innerHTML=h;bb.appendChild(d);bb.scrollTop=bb.scrollHeight;return d};
+const greet=()=>{const h=new Date().getHours();return h<12?"صباح الخير":h<18?"أهلًا بيك":"مساء الخير"};
+let opened=false;
+function openBot(){
+  $("btbg").classList.add("on");$("btfab").classList.add("off");$("bttip").classList.add("off");
+  try{localStorage.setItem("obour_bt_seen","1")}catch(e){}
+  if(!opened){opened=true;addM("أهلًا 👋 أنا <b>عون</b>، مساعدك في دليل الحي. اسألني عن أي خدمة وأنا أوصّلك ليها، زي «عايز حلاق» أو «الدش فاصل» أو «فين مسجد».")}
+  setTimeout(()=>{try{$("bti").focus()}catch(e){}},200);
+}
+function closeBot(){$("btbg").classList.remove("on");$("btfab").classList.remove("off")}
+try{if(localStorage.getItem("obour_bt_seen"))$("bttip").classList.add("off")}catch(e){}
+$("btfab").onclick=openBot;$("bttip").onclick=openBot;$("btx").onclick=closeBot;
+$("btbg").onclick=e=>{if(e.target===$("btbg"))closeBot()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeBot();closeMsg()}});
+const mini=x=>{
+  const p=(x.p[0]||"").split("|")[0],c=cn(x.c);
+  const area=x.s==="in"?(x.a==="عام"?"الحي 13 و14":x.a==="ح14"?"الحي 14":x.a):x.s==="gov"?"مصلحة/جهة خدمية":x.s==="out"?"خارج الحي":x.a||"";
+  let a="";
+  if(p)a+=`<a href="tel:${esc(p)}">📞 اتصال</a>`;
+  if(p&&isMob(p))a+=`<a class="g" href="https://wa.me/2${esc(p)}" target="_blank" rel="noopener">💬 واتساب</a>`;
+  const m=safeUrl(x.m);if(m)a+=`<a class="g" href="${m}" target="_blank" rel="noopener">🗺️ خريطة</a>`;
+  return `<div class="bc"><b>${esc(x.n)}</b><small>${c.i} ${esc(c.n)}${area?" · "+esc(area):""}</small>${a?`<div class="ba">${a}</div>`:""}</div>`;
+};
+function ask(t){
+  t=t.trim();if(!t)return;
+  addM(esc(t),true);
+  const n=norm(t);
+  if(/^(سلام|السلام|اهلا|مرحبا|هاي|صباح|مساء|هلا|ازيك|عامل)/.test(n)&&n.split(/\s+/).length<=3){addM(greet()+"! أنا عون، بدوّر لك على أي خدمة في الحي. اسألني عن أي حاجة.");return}
+  if(/(شكوي|شكوه|اقتراح|ملاحظ|راسل|ابلغ|ابعت رايي)/.test(n)&&!/(عطل|اعطال)/.test(n)){const d=addM("تحب تبعت لنا رأيك أو اقتراحك أو ملاحظتك؟ 💬<br>");const b=document.createElement("button");b.className="bb";b.textContent="ابعت رسالة";b.onclick=()=>{closeBot();openMsg()};d.appendChild(b);return}
+  if(/(صلاه|مواقيت|اذان|القبله|قبله)/.test(n)){const d=addM("مواقيت الصلاة واتجاه القبلة موجودين في الدليل 🕌<br>");const b=document.createElement("button");b.className="bb";b.textContent="افتح المواقيت";b.onclick=()=>{closeBot();goTo("pray")};d.appendChild(b);return}
+  const r=S.filter(x=>window.matchQ(x,t));
+  r.sort((a,b)=>((norm(b.n).includes(norm(t))?1:0)-(norm(a.n).includes(norm(t))?1:0))||((a.s==="in"?0:1)-(b.s==="in"?0:1)));
+  if(!r.length){const d=addM("ملقيتش حاجة بالاسم ده 🤔 جرّب كلمة تانية، أو لو تعرف الخدمة ضيفها من تبويب «أضف خدمة».<br>");const b=document.createElement("button");b.className="bb";b.textContent="أضف خدمة";b.onclick=()=>{closeBot();goTo("add")};d.appendChild(b);return}
+  const top=r.slice(0,5);
+  const d=addM((r.length===1?"لقيت لك دي:":"لقيت "+r.length+(r.length>10?" نتيجة، دي أقرب 5:":" نتائج:"))+top.map(mini).join(""));
+  if(r.length>top.length){const b=document.createElement("button");b.className="bb";b.textContent="اعرض كل النتائج ("+r.length+") في الدليل";b.onclick=()=>{closeBot();zone=null;cat=null;show("guide");$("q").value=t;draw();setTimeout(()=>up($("resw")),100)};d.appendChild(b)}
+}
+const send=()=>{const v=$("bti").value;$("bti").value="";ask(v)};
+$("btsd").onclick=send;$("bti").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();send()}};
+$("btmic").onclick=()=>listen($("btmic"),t=>{$("bti").value=t;send()});
+/* ---------- راسلنا ---------- */
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSccC5JkOIZXWLjwPbh5O0pnE4-9y7vmjSVtMmqZDt_HLLUCYA/";
+const E={type:"entry.929157619",zone:"entry.1160795372",msg:"entry.691473924",name:"entry.268266894",phone:"entry.1804834373",no:"entry.1893407483",ok:"entry.1592256857"};
+const TYPES=["💡 اقتراح","🛠️ طلب","💬 رأي","⚠️ ملاحظة أو مشكلة"];
+const ZN=["الواحة","الياقوت","الفيروز","الماسة","اللؤلؤة - فالي تورز"];
+const CONSENT="أوافق أن تصل رسالتي لإدارة المنصة، وأن الرد قد يكون عبر الرقم الذي كتبته";
+function newNo(){const d=new Date(),p=n=>String(n).padStart(2,"0");let r;try{const a=new Uint16Array(1);crypto.getRandomValues(a);r=a[0]%10000}catch(e){r=Math.floor(Math.random()*10000)}return "OB-"+p(d.getMonth()+1)+p(d.getDate())+"-"+String(r).padStart(4,"0")}
+let curType=TYPES[0];
+function openMsg(){
+  curType=TYPES[0];
+  $("mm").innerHTML=`<button class="x" id="mmx" aria-label="إغلاق">×</button><h3>💬 راسلنا</h3>
+<label>نوع الرسالة</label><div class="tp" id="mtp">${TYPES.map((t,i)=>`<button type="button" data-t="${i}" class="${i?"":"on"}">${t}</button>`).join("")}</div>
+<label>منطقتك</label><select id="mz"><option value="">اختار</option>${ZN.map(z=>`<option>${z}</option>`).join("")}</select>
+<label>رسالتك</label><textarea id="mmsg" placeholder="اكتب بوضوح وباختصار"></textarea>
+<label>الاسم (اختياري)</label><input type="text" id="mnm" autocomplete="name">
+<label>رقم الموبايل</label><input type="tel" id="mph" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="tel"><p class="sub2">رقمك يظهر للإدارة فقط ولا يُنشر</p>
+<label class="ck"><input type="checkbox" id="mck"><span>${CONSENT}</span></label>
+<div class="err" id="merr"></div><button class="go" id="mgo">✉️ إرسال</button><p class="sub2" style="text-align:center">النموذج ليس للطوارئ. للطوارئ اتصل بالأرقام من تبويب «طوارئ».</p>`;
+  $("mmbg").classList.add("on");
+  $("mmx").onclick=closeMsg;
+  $("mtp").onclick=e=>{const b=e.target.closest("button");if(!b)return;curType=TYPES[+b.dataset.t];[...$("mtp").children].forEach(c=>c.classList.toggle("on",c===b))};
+  $("mgo").onclick=submitMsg;
+}
+function closeMsg(){$("mmbg").classList.remove("on")}
+$("mmbg").onclick=e=>{if(e.target===$("mmbg"))closeMsg()};
+async function submitMsg(){
+  const z=$("mz").value,m=$("mmsg").value.trim(),nm=$("mnm").value.trim(),ph=$("mph").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,""),ck=$("mck").checked,er=$("merr");
+  er.textContent="";
+  if(!z)return er.textContent="اختار منطقتك";
+  if(m.length<5)return er.textContent="اكتب رسالتك (5 حروف على الأقل)";
+  if(!/^01\d{9}$/.test(ph))return er.textContent="اكتب رقم موبايل صحيح من 11 رقم";
+  if(!ck)return er.textContent="لازم توافق على وصول الرسالة للإدارة";
+  try{const t=+localStorage.getItem("obour_msg_t")||0;if(Date.now()-t<60000)return er.textContent="استنى دقيقة قبل ما تبعت رسالة تانية"}catch(e){}
+  const no=newNo(),vals={[E.type]:curType,[E.zone]:z,[E.msg]:m,[E.name]:nm,[E.phone]:ph,[E.no]:no,[E.ok]:CONSENT};
+  const body=new URLSearchParams();Object.keys(vals).forEach(k=>{if(vals[k]!=="")body.append(k,vals[k])});
+  const go=$("mgo");go.disabled=true;go.textContent="جاري الإرسال...";
+  try{
+    await fetch(FORM+"formResponse",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()});
+    try{localStorage.setItem("obour_msg_t",String(Date.now()))}catch(e){}
+    $("mm").innerHTML=`<button class="x" id="mmx" aria-label="إغلاق">×</button><div class="ok"><div style="font-size:42px">✅</div><h3>وصلت رسالتك</h3><div>رقم الرسالة</div><div class="no">${no}</div><p class="sub2">احتفظ بالرقم لو حبيت تسأل عنها</p><button class="go" id="mdone">تمام</button></div>`;
+    $("mmx").onclick=$("mdone").onclick=closeMsg;
+  }catch(e){
+    const u=FORM+"viewform?usp=pp_url&"+body.toString();
+    go.disabled=false;go.textContent="✉️ إرسال";
+    er.innerHTML='تعذّر الإرسال (تأكد من النت). تقدر تبعتها من النموذج مباشرة: <a href="'+esc(u)+'" target="_blank" rel="noopener">افتح النموذج</a>';
+  }
+}
+const mc=$("msgc");if(mc)mc.onclick=e=>{e.preventDefault();openMsg()};
+window.openMsg=openMsg;
+})();
 </script>
 </body>
 </html>
