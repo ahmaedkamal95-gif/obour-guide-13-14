@@ -96,6 +96,10 @@ OneSignalDeferred.push(async function(OneSignal){
 .sub{color:var(--mut);font-size:13px;margin:0 0 10px}
 .zones{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .zl{grid-column:1/-1;color:var(--mut);font-size:12px;font-weight:700;margin-top:6px}
+.zl2{color:var(--ink);font-size:13.5px}
+.zone.ou:not(.on) span{color:var(--ink);opacity:.8;font-size:11.5px}
+.zone.ou b{font-size:inherit}
+.zn{font-size:12.5px;margin:6px 0 2px}.zn a{color:var(--brand);font-weight:700;text-decoration:underline;cursor:pointer}
 .zone:first-child{grid-column:1/-1}
 .zone{grid-column:span 3;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:6px 10px;text-align:right;cursor:pointer}
 .zone.w3{grid-column:span 2;padding:6px 8px}
@@ -201,11 +205,18 @@ OneSignalDeferred.push(async function(OneSignal){
     <div class="sw"><input class="search" id="q" type="search" placeholder="اكتب أو قول اللي محتاجه: الخلاط فاصل، عايز حلاق"><button type="button" class="mic" id="qmic" aria-label="بحث بالصوت">🎤</button></div>
   </div>
   <div class="box" id="b_zones">
-    <h2><span class="num">1</span> اختار المنطقة</h2>
+    <h2>اختار المنطقة</h2>
     <div class="zones" id="zones"></div>
   </div>
+  <div id="rdcard" class="rd">
+  <div class="rd-i"></div>
+  <h3>🚗 وصلني معاك — مشاوير أهل الحي 🏍️</h3>
+  <p>رايح مشوار، بتوصل مدارس، أو عندك دليفري؟ شارك سكتك مع جيرانك في الأحياء 13 و14، أو دوّر على مشوار يناسبك.</p>
+  <div class="rd-b"><a href="#" role="button" id="rdadd" class="rd-p">➕ ضيف مشوارك</a><a href="#" role="button" id="rdfind" class="rd-s">🔎 ابحث عن مشوارك</a></div>
+  <div class="rd-n">🛡️ أمانك أولاً: المنصة وسيلة تعارف وتواصل بين الجيران.</div>
+</div>
   <div class="box" id="b_cats" style="display:none">
-    <h2><span class="num" style="color:var(--gold)">2</span> إنت بتدور على إيه؟</h2>
+    <h2>إنت بتدور على إيه؟</h2>
     <p class="sub" id="zl"></p>
     <div class="grid3" id="cats"></div>
   </div>
@@ -539,6 +550,129 @@ async function send(){
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rp]");if(b){e.preventDefault();e.stopPropagation();open(b.getAttribute("data-rp"),b.getAttribute("data-pr")||"الرقم غلط")}},true);
 })();
 </script>
+<style>
+.rd{max-width:none;margin:14px 0 10px;border-radius:16px;padding:8px 12px 6px;text-align:center;color:#fff;background:linear-gradient(135deg,#0f4c5c 0%,#1b6f86 60%,#2a8fa6 100%);box-shadow:0 4px 12px rgba(15,76,92,.25)}
+.rd-i{display:none}
+.rd h3{margin:0 0 3px;font-size:14.5px;color:#fff}
+.rd p{margin:0 0 6px;font-size:11.5px;line-height:1.5;color:#e6f4f7}
+.rd-b{display:flex;gap:6px}
+.rd-b a{flex:1;padding:6px 4px;border-radius:10px;font:700 12.5px Cairo,system-ui;text-decoration:none;cursor:pointer}
+.rd-p{background:#ffd56b;color:#3b2a00}
+.rd-s{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.55)}
+.rd-n{margin-top:4px;font-size:10.5px;color:#cfe8ee}
+.rdcd{border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:10px 12px;margin-top:8px}
+.rdcd b{display:block;font-size:14px}.rdcd small{display:block;color:var(--mut);font-size:12px;margin-top:2px;line-height:1.6}
+.rdcd .ba{display:flex;gap:6px;margin-top:8px}
+.rdcd .ba a{flex:1;text-align:center;padding:8px 4px;border-radius:10px;background:var(--brand);color:#fff;text-decoration:none;font:700 13px Cairo,system-ui}
+.rdcd .ba a.g{background:#25a35a}
+.rdsf{background:#fff6dc;border:1px solid #e7cf8b;color:#5a4300;border-radius:12px;padding:9px 11px;font-size:12px;line-height:1.7;margin-top:10px}
+html[data-t=dark] .rdsf{background:#33280f;border-color:#6b5320;color:#f0d7a0}
+.rdch{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.rdch button{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:20px;padding:6px 11px;font:700 12.5px Cairo,system-ui;cursor:pointer}
+.rdch button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+</style>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const FB="https://docs.google.com/forms/d/e/1FAIpQLSdq_n8PuN-XK1qWCK5upgWi3NYMPgLbYzHSBECmqlMZICz8Jw/";
+const RIDES_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRiCeuC_PtnbfGB1N6s0oo0-ykHSyxhIKfHobXLlEilW8gu-4YXc1o758qUrKZ3kM3zgYCE_6U4Vi3_/pub?gid=1896688591&single=true&output=csv";
+const R={veh:"entry.1451591932",svc:"entry.1381649185",model:"entry.1589540971",plate:"entry.2056917028",pax:"entry.1979561353",from:"entry.1611621159",to:"entry.876628191",school:"entry.1693477664",hrs:"entry.1862699031",ht:"entry.1526106893",phone:"entry.844940907",no:"entry.1471798176",ok:"entry.15905055"};
+const CONSENT="«أوافق على عرض رقم اللوحة ضمن الإعلان (البيانات الكاملة تبقى للمراجعة فقط)»";
+const SAFE="أمانك أولاً: المنصة وسيلة تعارف وتواصل بين الجيران وليست شركة نقل، والاتفاق والمسؤولية مباشرة بين الطرفين. يُنصح بالالتقاء في نقاط عامة واضحة، والتأكد من بيانات المركبة ولونها قبل الركوب، ومشاركة تفاصيل المشوار مع أحد الأقارب. في توصيل المدارس: يُمنع نشر صور أو أسماء الأطفال أو عناوين البيوت.";
+const SV={"عربية":["رحلة يومية","توصيل مدارس","مشوار خاص"],"موتوسيكل":["توصيل طلبات","توصيل أوراق","دليفري أخرى"]};
+const esc2=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const no=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");let r;try{const a=new Uint16Array(1);crypto.getRandomValues(a);r=a[0]%10000}catch(e){r=Math.floor(Math.random()*10000)}return "MS-"+p(d.getMonth()+1)+p(d.getDate())+"-"+String(r).padStart(4,"0")};
+const mask=p=>{p=String(p||"").replace(/\s+/g,"");if(!p)return"";if(p.length<=3)return"•••";return p[0]+"•".repeat(p.length-2)+p[p.length-1]};
+const shell=h=>{$("mm").innerHTML='<button class="x" id="mmx" aria-label="إغلاق">×</button>'+h;$("mmbg").classList.add("on");$("mmx").onclick=window.__mm.close};
+function openAdd(){
+  shell(`<h3>🚗 ضيف مشوارك</h3>
+<div class="rdsf">🛡️ ${SAFE}</div>
+<label>نوع المركبة</label><select id="rdv"><option value="">اختار</option><option>عربية</option><option>موتوسيكل</option></select>
+<div id="rdf" style="display:none">
+<label>نوع الخدمة</label><select id="rds"></select>
+<label>نوع وموديل المركبة</label><input type="text" id="rdm" autocomplete="off">
+<label>رقم اللوحة (إجباري للمراجعة)</label><input type="text" id="rdp" autocomplete="off">
+<div id="rdcar">
+<label>عدد الركاب المطلوب</label><input type="text" id="rdx" inputmode="numeric">
+<label>من</label><input type="text" id="rdfr">
+<label>إلى</label><input type="text" id="rdto">
+<div id="rdsch" style="display:none"><label>اسم المدرسة</label><input type="text" id="rdsc"></div>
+</div>
+<label>المواعيد</label><input type="text" id="rdh" placeholder="مثال: من 6 ص إلى 9 ص">
+<label>نوع المواعيد</label><select id="rdt"><option>ثابتة</option><option>متغيرة</option></select>
+<label>رقم التواصل (مكالمة / واتساب)</label><input type="tel" id="rdph" inputmode="tel" placeholder="01xxxxxxxxx">
+<label class="ck"><input type="checkbox" id="rdk"><span>أوافق على عرض رقم اللوحة ضمن الإعلان (البيانات الكاملة تبقى للمراجعة فقط). ويظهر للجمهور جزء منه فقط.</span></label>
+<div class="err" id="rderr"></div><button class="go" id="rdgo">✉️ إرسال للمراجعة</button>
+<p class="sub2" style="text-align:center">الإعلانات بتتراجع قبل النشر.</p></div>`);
+  const sync=()=>{const v=$("rdv").value;$("rdf").style.display=v?"":"none";if(!v)return;
+    $("rds").innerHTML=SV[v].map(x=>"<option>"+x+"</option>").join("");
+    $("rdcar").style.display=v==="عربية"?"":"none";sch()};
+  const sch=()=>{$("rdsch").style.display=($("rdv").value==="عربية"&&$("rds").value==="توصيل مدارس")?"":"none"};
+  $("rdv").onchange=sync;$("rds").onchange=sch;$("rdgo").onclick=sendAdd;
+}
+async function sendAdd(){
+  const g=i=>$(i).value.trim(),er=$("rderr");er.textContent="";
+  const v=g("rdv"),s=g("rds"),m=g("rdm"),p=g("rdp"),h=g("rdh");
+  const ph=g("rdph").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"");
+  const car=v==="عربية",sc=car&&s==="توصيل مدارس";
+  if(!v)return er.textContent="اختار نوع المركبة";
+  if(m.length<2)return er.textContent="اكتب نوع وموديل المركبة";
+  if(p.length<3)return er.textContent="اكتب رقم اللوحة";
+  if(car&&g("rdfr").length<2)return er.textContent="اكتب نقطة البداية (من)";
+  if(car&&g("rdto").length<2)return er.textContent="اكتب الوجهة (إلى)";
+  if(sc&&g("rdsc").length<2)return er.textContent="اكتب اسم المدرسة";
+  if(h.length<2)return er.textContent="اكتب المواعيد";
+  if(!/^01\d{9}$/.test(ph))return er.textContent="اكتب رقم موبايل صحيح من 11 رقم";
+  if(!$("rdk").checked)return er.textContent="لازم توافق على عرض رقم اللوحة";
+  try{const x=+localStorage.getItem("obour_rd_t")||0;if(Date.now()-x<60000)return er.textContent="استنى دقيقة قبل ما تبعت إعلان تاني"}catch(e){}
+  const id=no(),o={[R.veh]:v,[R.svc]:s,[R.model]:m,[R.plate]:p,[R.pax]:car?g("rdx"):"",[R.from]:car?g("rdfr"):"",[R.to]:car?g("rdto"):"",[R.school]:sc?g("rdsc"):"",[R.hrs]:h,[R.ht]:g("rdt"),[R.phone]:ph,[R.no]:id,[R.ok]:CONSENT};
+  const body=new URLSearchParams();Object.keys(o).forEach(k=>{if(o[k]!=="")body.append(k,o[k])});
+  const go=$("rdgo");go.disabled=true;go.textContent="جاري الإرسال...";
+  try{
+    await fetch(FB+"formResponse",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()});
+    try{localStorage.setItem("obour_rd_t",String(Date.now()))}catch(e){}
+    shell(`<div class="ok"><div style="font-size:42px">✅</div><h3>وصل إعلانك</h3><div>رقم الطلب</div><div class="no">${id}</div><p class="sub2">هنراجعه وينزل في «وصلني معاك» بعد الموافقة. احتفظ بالرقم.</p><button class="go" id="mdone">تمام</button></div>`);
+    $("mdone").onclick=window.__mm.close;
+  }catch(e){
+    go.disabled=false;go.textContent="✉️ إرسال للمراجعة";
+    er.innerHTML='تعذّر الإرسال (تأكد من النت). ابعته من النموذج مباشرة: <a href="'+esc2(FB+"viewform?usp=pp_url&"+body.toString())+'" target="_blank" rel="noopener">افتح النموذج</a>';
+  }
+}
+/* ---- البحث ---- */
+let rows=null,flt="الكل";
+const csv=t=>{const out=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===","){r.push(c);c=""}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;r.push(c);c="";if(r.some(x=>x))out.push(r);r=[]}else c+=ch}if(c||r.length){r.push(c);out.push(r)}return out};
+async function load(){
+  if(rows)return rows;
+  if(!RIDES_URL){rows=[];return rows}
+  const t=await (await fetch(RIDES_URL+(RIDES_URL.includes("?")?"&":"?")+"t="+Date.now())).text();
+  const a=csv(t),h=a[0].map(x=>x.trim());
+  rows=a.slice(1).map(r=>{const o={};h.forEach((k,i)=>o[k]=(r[i]||"").trim());return o}).filter(o=>o["الخدمة"]);
+  return rows;
+}
+const fl=(o,f)=>f==="الكل"||(f==="دليفري"?(o["نوع المركبة"]==="موتوسيكل"||/توصيل طلبات|توصيل أوراق|دليفري/.test(o["الخدمة"])):o["الخدمة"]===f);
+const nz=s=>String(s||"").replace(/[ًٌٍَُِّْ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase();
+function cards(){
+  const q=nz($("rdq").value.trim());
+  const r=(rows||[]).filter(o=>fl(o,flt)&&(!q||nz([o["من"],o["إلى"],o["اسم المدرسة"],o["الخدمة"]].join(" ")).includes(q)));
+  $("rdl").innerHTML=r.length?r.map(o=>{const ph=(o["رقم التواصل"]||"").replace(/\D/g,"");const line=[o["من"]&&o["إلى"]?"من "+o["من"]+" إلى "+o["إلى"]:"",o["اسم المدرسة"]?"🎓 "+o["اسم المدرسة"]:"",o["المواعيد"]?"🕒 "+o["المواعيد"]+(o["نوع المواعيد"]?" ("+o["نوع المواعيد"]+")":""):"",o["عدد الركاب المطلوب"]?"👥 "+o["عدد الركاب المطلوب"]:""].filter(Boolean).map(esc2).join("<br>");
+    return `<div class="rdcd"><b>${o["نوع المركبة"]==="موتوسيكل"?"🏍️":"🚗"} ${esc2(o["الخدمة"])}</b><small>${esc2(o["نوع وموديل المركبة"])}${o["رقم اللوحة"]?" · لوحة: "+esc2(mask(o["رقم اللوحة"])):""}<br>${line}</small>${ph?`<div class="ba"><a href="tel:${ph}">📞 اتصال</a><a class="g" href="https://wa.me/2${ph}" target="_blank" rel="noopener">💬 واتساب</a></div>`:""}</div>`}).join(""):`<p class="sub2" style="text-align:center;margin-top:14px">${RIDES_URL?"مفيش مشاوير مطابقة دلوقتي.":"لسه مفيش مشاوير منشورة. كن أول من يضيف مشواره 🤍"}</p>`;
+}
+async function openFind(){
+  shell(`<h3>🔎 ابحث عن مشوارك</h3>
+<div class="rdsf">🛡️ ${SAFE}</div>
+<input type="text" id="rdq" placeholder="ابحث بالوجهة أو اسم المدرسة" style="margin-top:10px">
+<div class="rdch" id="rdch">${["الكل","رحلة يومية","توصيل مدارس","مشوار خاص","دليفري"].map(x=>`<button type="button" data-f="${x}" class="${x===flt?"on":""}">${x}</button>`).join("")}</div>
+<div id="rdl"><p class="sub2" style="text-align:center">جاري التحميل...</p></div>
+<button class="go" id="rdadd2" style="margin-top:10px">➕ ضيف مشوارك</button>`);
+  $("rdq").oninput=cards;
+  $("rdch").onclick=e=>{const b=e.target.closest("button");if(!b)return;flt=b.dataset.f;[...$("rdch").children].forEach(x=>x.classList.toggle("on",x===b));cards()};
+  $("rdadd2").onclick=openAdd;
+  try{await load();cards()}catch(e){$("rdl").innerHTML='<p class="sub2" style="text-align:center">تعذّر تحميل المشاوير، جرّب تاني بعد شوية.</p>'}
+}
+document.addEventListener("click",e=>{const a=e.target.closest("#rdadd"),b=e.target.closest("#rdfind");if(a){e.preventDefault();openAdd()}else if(b){e.preventDefault();openFind()}});
+window.__rd={openAdd,openFind,setRows:r=>{rows=r}};
+})();
+</script>
 <button id="top" aria-label="العودة للأعلى">⬆️ للأعلى</button>
 <nav class="nav"><div>
   <button data-v="guide" class="on"><span>🧭</span>الدليل</button>
@@ -592,15 +726,15 @@ let S=[];
 const EM=[["🚓","الشرطة","122"],["🚑","الإسعاف","123"],["🚒","المطافئ","180"],["💡","طوارئ الكهرباء","121"],["🔥","طوارئ الغاز","129"],["🚰","طوارئ المياه","125"]];
 S.forEach((x,i)=>x.id=i);
 const ZONES=[
-{k:"",n:"خدمات الحي 13-14",d:"كل المناطق",all:1},
+{k:"",n:"خدمات داخل الحي 13-14",d:"كل المناطق",all:1},
 {k:"الواحة",n:"الواحة",d:"الحي 13"},
 {k:"الياقوت",n:"الياقوت",d:"الحي 14"},
 {k:"الفيروز",n:"الفيروز",d:"الحي 14",w3:1},
 {k:"الماسة",n:"الماسة",d:"الحي 14",w3:1},
 {k:"اللؤلؤة",n:"اللؤلؤة – فالي تورز",d:"الحي 14",w3:1},
-{k:"gov",n:"مصالح حكومية",d:"كهرباء · مياه · شرطة · بريد",lab:"خدمات محتاجها برا الحي"},
-{k:"out",n:"خدمات خارج الحي",d:"مستشفيات · مطاعم · أسواق"},
-{k:"grp",n:"💬 جروبات الواتساب",d:"حسب التخصص",lab:"أدلة خاصة",all:1},
+{k:"gov",n:"مصالح حكومية",d:"كهرباء · مياه · شرطة · بريد",lab:"خدمات محتاجها برا الحي",lb:1,ou:1},
+{k:"out",n:"خدمات خارج الحي",d:"مستشفيات · مطاعم · أسواق",ou:1},
+{k:"grp",n:"💬 جروبات الواتساب",d:"حسب التخصص",lab:"أقسام تهمك",all:1},
 {k:"mosq",n:"🕌 دليل المساجد",d:"كل مساجد الأحياء 13-14"},
 {k:"schl",n:"🎓 دليل المدارس",d:"مدارس الحي 13 و14"},
 {k:"flt",n:"⚠️ أعطال وشكاوى",d:"طوارئ كهرباء · صيانة · شرطة",alt:1},
@@ -662,7 +796,8 @@ try{fav=new Set(JSON.parse(localStorage.getItem("fav")||"[]"))}catch(e){}
 const saveFav=()=>{try{localStorage.setItem("fav",JSON.stringify([...fav]))}catch(e){}};
 const isMob=p=>/^01\d{9}$/.test(p),dist=a=>a==="الواحة"?"الحي 13":a==="عام"?"الحي 13 و 14":a==="خارج الحي"?"خارج الحي":"الحي 14";
 function zoneOk(x){
-  if(!zone||x.a==="عام"||zone==="gov"||zone==="out"||zone==="grp"||zone==="mosq"||zone==="schl"||zone==="flt")return true;
+  if(!zone||zone==="gov"||zone==="out"||zone==="grp"||zone==="mosq"||zone==="schl"||zone==="flt")return true;
+  if(x.a==="عام")return false;
   if(x.a==="ح14")return["الياقوت","الفيروز","الماسة","اللؤلؤة"].includes(zone);
   if(zone==="d13")return x.a==="الواحة";
   if(zone==="d14")return["الياقوت","الفيروز","الماسة","اللؤلؤة"].includes(x.a);
@@ -714,11 +849,11 @@ function list(el,rows,msgSoon){
 function draw(){
   const q=$("q").value.trim();
   if((zone==="mosq"||zone==="schl"||zone==="flt"||zone==="pray")&&cat===null)cat="";
-  $("zones").innerHTML=ZONES.map((z,i)=>(z.lab?`<div class="zl">${z.lab}</div>`:"")+`<button class="zone ${z.w3?"w3 ":""}${z.alt?"alt ":""}${z.full?"full ":""}${z.pr?"pr ":""}${zone===z.k?"on":""}" data-z="${z.k}"><b>${z.n}</b><span>${z.pr?praySub():z.d}</span></button>`).join("");
+  $("zones").innerHTML=ZONES.map((z,i)=>(z.lab?`<div class="zl${z.lb?" zl2":""}">${z.lab}</div>`:"")+`<button class="zone ${z.ou?"ou ":""}${z.w3?"w3 ":""}${z.alt?"alt ":""}${z.full?"full ":""}${z.pr?"pr ":""}${zone===z.k?"on":""}" data-z="${z.k}"><b>${z.n}</b><span>${z.pr?praySub():z.d}</span></button>`).join("");
   const sc=scopeOf(zone),inSc=x=>zone===null?true:x.s===sc;
   catGrid($("cats"),sc,cat,x=>zoneOk(x)&&qOk(x));
   const z=ZONES.find(z=>z.k===(zone||""));
-  $("zl").textContent="المنطقة: "+z.n;
+  $("zl").innerHTML=esc("المنطقة: "+z.n)+(["الواحة","الياقوت","الفيروز","الماسة","اللؤلؤة"].includes(zone)?`<div class="zn"><a href="#" id="zinner" role="button">لخدمات أكتر داخل الحي، اضغط هنا</a></div>`:"");
   $("b_cats").style.display=(zone!==null&&cat===null&&!q)?"":"none";
   $("resw").style.display=(cat!==null||q)?"":"none";
   const r=S.filter(x=>inSc(x)&&zoneOk(x)&&qOk(x)&&(!cat||x.c===cat));
@@ -747,6 +882,7 @@ function show(v){
 document.querySelector(".nav").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)};
 $("goEm").onclick=()=>show("em");
 $("emFlt").onclick=()=>{show("guide");zone="flt";cat="";draw();setTimeout(()=>up($("resw")),80)};
+document.addEventListener("click",e=>{const a=e.target.closest("#zinner");if(a){e.preventDefault();zone="";cat=null;draw();setTimeout(()=>up($("b_cats")),80)}});
 $("zones").onclick=e=>{const b=e.target.closest(".zone");if(!b)return;const nz=b.dataset.z;if(scopeOf(nz)!==scopeOf(zone))cat=null;zone=nz;draw();setTimeout(()=>up($(cat===null?"b_cats":"resw")),80)};
 $("back").onclick=()=>{if($("q").value.trim())$("q").value="";else cat=null;draw();setTimeout(()=>up($("b_cats")),50)};
 $("cats").onclick=e=>{const b=e.target.closest(".cat");if(!b)return;cat=b.dataset.c;draw();setTimeout(()=>up($("resw")),80)};
@@ -964,16 +1100,19 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.s
 (function(){
 const $=id=>document.getElementById(id);
 /* ---------- البحث: مرادفات وعامية ---------- */
-const SYN=[["حلاق","حلاقه","كوافير","صالون","تجميل","شعر","باربر"],["دش","ستالايت","ريسيفر","صيانه","صنايعي"],["خلاط","مكواه","مكنسه","سخان","مروحه","اجهزه","صيانه"],["سباك","سباكه","مواسير","تسريب","حنفيه","صيانه"],["كهربائي","كهربا","كهرباء","نور","صيانه"],["نجار","نجاره","دولاب","مطبخ","صيانه"],["مكيف","تكييف","تكيف","تبريد","ثلاجه","غساله","صيانه"],["صيدليه","دوا","دواء","علاج","ادويه"],["دكتور","دكتوره","طبيب","عياده","طب","مستشفي","مستوصف"],["مطعم","اكل","وجبات","فطار","غدا","عشا","شاورما","كشري","بيتزا","برجر","فراخ"],["فرن","عيش","خبز","مخبز","افران"],["سوبر","ماركت","بقاله","بقال","سوق","تسوق","هايبر"],["انبوبه","بوتاجاز","غاز","انابيب"],["مسجد","جامع","صلاه","اذان"],["مدرسه","مدارس","حضانه","تعليم"],["سياره","عربيه","ميكانيكي","ورشه","كاوتش"],["مياه","ميه","مويه"],["شرطه","قسم","بوليس"],["اسعاف","طوارئ"]].map(g=>g.map(norm));
-const STOP=new Set(["عايز","عاوز","محتاج","محتاجه","ابحث","دور","لي","ليا","في","فين","اين","عن","من","علي","لو","سمحت","ممكن","فاصل","بايظ","عطلان","خربان","وقف","شغال","مش","ازاي","اقرب","قريب","حد","يعرف","رقم","ابغي","ياريت","انا","بتاع","اللي","ده","دي","عندكم","في"].map(norm));
+const SYN=[["حلاق","حلاقه","كوافير","صالون","تجميل","شعر","باربر"],["دش","ستالايت","ريسيفر","صيانه","صنايعي"],["خلاط","مكواه","مكنسه","سخان","مروحه","اجهزه","صيانه"],["سباك","سباكه","مواسير","تسريب","حنفيه","صيانه","تسرب","بتسرب","بيسرب","مسرب","صرف","بلاعه","سيفون","خزان","طلمبه","مضخه","محبس"],["كهربائي","كهربا","كهرباء","نور","صيانه","قفله","عداد","فيشه","لمبه","ماس","سلك","اسلاك"],["نجار","نجاره","دولاب","مطبخ","صيانه","ضلفه","كالون","باب","شباك","خشب","اثاث","ترابيزه","سرير"],["مكيف","تكييف","تكيف","تبريد","ثلاجه","غساله","صيانه"],["صيدليه","دوا","دواء","علاج","ادويه"],["دكتور","دكتوره","طبيب","عياده","طب","مستشفي","مستوصف"],["مطعم","اكل","وجبات","فطار","غدا","عشا","شاورما","كشري","بيتزا","برجر","فراخ"],["فرن","عيش","خبز","مخبز","افران"],["سوبر","ماركت","بقاله","بقال","سوق","تسوق","هايبر"],["انبوبه","بوتاجاز","غاز","انابيب"],["مسجد","صلاه","اذان"],["مدرسه","مدارس","حضانه","تعليم"],["سياره","عربيه","ميكانيكي","ورشه","كاوتش"],["مياه","ميه","مويه"],["شرطه","قسم","بوليس"],["اسعاف","طوارئ"],["سجل","بطاقه","قومي","ميلاد","وفاه","قيد","شهاده"],["دهان","نقاش","نقاشه","بويه","سيراميك","مبلط","بلاط","محاره"],["تنظيف","نضافه","شغاله","خدامه","مكافحه","حشرات"]].map(g=>g.map(norm));
+const STOP=new Set(["عايز","عاوز","محتاج","محتاجه","ابحث","دور","لي","ليا","في","فين","اين","عن","من","علي","لو","سمحت","ممكن","فاصل","بايظ","عطلان","خربان","وقف","شغال","مش","ازاي","اقرب","قريب","حد","يعرف","رقم","ابغي","ياريت","انا","بتاع","اللي","ده","دي","عندكم","في","اوصل","اوصله","وصلني","لوكيشن","لوكشن","موقع","عنوان","مكان","اعرف","دلني","دلوني","ادور","اشوف","اروح","هل","فيه","يوجد","موجود","موجوده","كمان","بس","طيب","يا","باشا","حضرتك","عايزه","عاوزه","محتاجين","نفسي","خدمه","تمام","اريد","طلب","مساعده","ساعدني","قولي","قولني","عرفني","ابغى","عندي","عندنا","معايا","حصل","بقي","مكسور","مكسوره","بايظه","عطلانه","واقعه","وقع","بوظ","خربانه","فاصله","شغاله","كويس","كويسه","حلو","حلوه","احسن","افضل","جيد","مضمون","رخيص","ارخص"].map(norm));
 const syn=t=>{const o=[];SYN.forEach(g=>{if(g.some(w=>w===t||(t.length>=3&&(w.startsWith(t)||t.startsWith(w)))))g.forEach(w=>o.push(w))});return o};
 const toks=q=>norm(q).split(/\s+/).map(t=>{const r=t.replace(/^(وال|بال|لل|ال)/,"");return r.length>=2?r:t}).filter(t=>t.length>1&&!STOP.has(t));
-window.matchQ=function(x,q0){
+window.matchQ=function(x,q0,any){
   const q=norm(String(q0||"").trim());if(!q)return true;
   const hay=norm(x.n+" "+(x.ad||"")+" "+(x.note||"")+" "+cn(x.c).n+" "+x.p.join(" "));
   if(hay.includes(q))return true;
   const t=toks(q0);if(!t.length)return false;
-  return t.every(w=>hay.includes(w)||syn(w).some(s=>hay.includes(s)));
+  const ht=hay.replace(/[^\u0621-\u064Aa-z0-9]+/g," ").split(" ").filter(Boolean).map(h=>h.replace(/^(وال|بال|لل|ال)/,"")||h);
+  const wm=w=>ht.some(h=>h===w||(w.length>=3&&h.startsWith(w)&&h.length-w.length<=2)||(h.length>=3&&w.startsWith(h)&&w.length-h.length<=2));
+  const f=w=>wm(w)||syn(w).some(wm);
+  return any?t.some(f):t.every(f);
 };
 window.qOk=x=>window.matchQ(x,$("q").value);
 /* ---------- الصوت ---------- */
@@ -1023,11 +1162,12 @@ function ask(t){
   if(/^(سلام|السلام|اهلا|مرحبا|هاي|صباح|مساء|هلا|ازيك|عامل)/.test(n)&&n.split(/\s+/).length<=3){addM(greet()+"! أنا عون، بدوّر لك على أي خدمة في الحي. اسألني عن أي حاجة.");return}
   if(/(شكوي|شكوه|اقتراح|ملاحظ|راسل|ابلغ|ابعت رايي)/.test(n)&&!/(عطل|اعطال)/.test(n)){const d=addM("تحب تبعت لنا رأيك أو اقتراحك أو ملاحظتك؟ 💬<br>");const b=document.createElement("button");b.className="bb";b.textContent="ابعت رسالة";b.onclick=()=>{closeBot();openMsg()};d.appendChild(b);return}
   if(/(صلاه|مواقيت|اذان|القبله|قبله)/.test(n)){const d=addM("مواقيت الصلاة واتجاه القبلة موجودين في الدليل 🕌<br>");const b=document.createElement("button");b.className="bb";b.textContent="افتح المواقيت";b.onclick=()=>{closeBot();goTo("pray")};d.appendChild(b);return}
-  const r=S.filter(x=>window.matchQ(x,t));
+  let r=S.filter(x=>window.matchQ(x,t)),near=0;
+  if(!r.length){r=S.filter(x=>window.matchQ(x,t,1));near=r.length>0}
   r.sort((a,b)=>((norm(b.n).includes(norm(t))?1:0)-(norm(a.n).includes(norm(t))?1:0))||((a.s==="in"?0:1)-(b.s==="in"?0:1)));
   if(!r.length){const d=addM("ملقيتش حاجة بالاسم ده 🤔 جرّب كلمة تانية، أو لو تعرف الخدمة ضيفها من تبويب «أضف خدمة».<br>");const b=document.createElement("button");b.className="bb";b.textContent="أضف خدمة";b.onclick=()=>{closeBot();goTo("add")};d.appendChild(b);return}
   const top=r.slice(0,5);
-  const d=addM((r.length===1?"لقيت لك دي:":"لقيت "+r.length+(r.length>10?" نتيجة، دي أقرب 5:":" نتائج:"))+top.map(mini).join(""));
+  const d=addM((near?"مالقيتش بالظبط، بس دي أقرب حاجة ليها:":r.length===1?"لقيت لك دي:":"لقيت "+r.length+(r.length>10?" نتيجة، دي أقرب 5:":" نتائج:"))+top.map(mini).join(""));
   if(r.length>top.length){const b=document.createElement("button");b.className="bb";b.textContent="اعرض كل النتائج ("+r.length+") في الدليل";b.onclick=()=>{closeBot();zone=null;cat=null;show("guide");$("q").value=t;draw();setTimeout(()=>up($("resw")),100)};d.appendChild(b)}
 }
 const send=()=>{const v=$("bti").value;$("bti").value="";ask(v)};
