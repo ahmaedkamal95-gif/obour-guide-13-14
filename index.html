@@ -268,7 +268,7 @@ OneSignalDeferred.push(async function(OneSignal){
   <div class="box f">
     <h2>➕ أضف خدمة</h2>
     <p class="sub">عندك محل أو خدمة أو جهة ناقصة؟ املأ النموذج (دقيقة واحدة)، ولما بنراجع البيانات بتتضاف للمنصة.</p>
-    <p style="margin:6px 0 14px"><a class="btn" href="https://forms.gle/kxn8wANBnKibErZv6" target="_blank" rel="noopener" style="display:block;text-align:center;font-size:17px;padding:14px">📝 افتح نموذج إضافة خدمة</a></p>
+    <p style="margin:6px 0 14px"><a class="btn" id="svcadd" href="#" role="button" style="display:block;text-align:center;font-size:17px;padding:14px">📝 افتح نموذج إضافة خدمة</a></p>
     <details style="margin-top:6px"><summary class="sub" style="cursor:pointer">أو ابعتها كرسالة جاهزة</summary>
     <label>اسم الخدمة / المحل</label><input id="f_n">
     <label>التصنيف</label><select id="f_c"></select>
@@ -398,6 +398,147 @@ OneSignalDeferred.push(async function(OneSignal){
 <div class="bt-f"><input id="bti" type="text" placeholder="اكتب أو اتكلم" autocomplete="off"><button class="mic" id="btmic" type="button" aria-label="صوت">🎤</button><button class="sd" id="btsd" aria-label="إرسال">➤</button></div>
 </div></div>
 <div class="mm-bg" id="mmbg" role="dialog" aria-modal="true" aria-label="راسلنا"><div class="mm" id="mm"></div></div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const FB="https://docs.google.com/forms/d/e/1FAIpQLScCU86fdgMJIRA76hSoSAGTD_i1YJjzINvMmkydOcu0ma8n9g/";
+const D={type:"entry.423401284",phone:"entry.982842224",meth:"entry.459340493",av1:"entry.1107016616",zone:"entry.2021212912",av2:"entry.1559795970",no:"entry.516282978",ok:"entry.1308564746"};
+const TY=["مولد اكسجين","اسطوانة اكسجين","نيبولايزر","كرسي متحرك","عكاز","جهاز ضغط","جهاز قياس السكر","اخري"];
+const ME=["واتساب فقط","اتصال او واتساب","اوقات محددة"];
+const ZN=["الواحة","الياقوت","الفيروز","الماسة","اللؤلؤة - فالي تورز"];
+const no=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");let r;try{const a=new Uint16Array(1);crypto.getRandomValues(a);r=a[0]%10000}catch(e){r=Math.floor(Math.random()*10000)}return "DV-"+p(d.getMonth()+1)+p(d.getDate())+"-"+String(r).padStart(4,"0")};
+const opts=a=>a.map(x=>`<option>${x}</option>`).join("");
+function open(){
+  $("mm").innerHTML=`<button class="x" id="mmx" aria-label="إغلاق">×</button><h3>🫁 أضف جهازك للإعارة</h3>
+<label>نوع الجهاز</label><select id="dvt"><option value="">اختار</option>${opts(TY)}</select>
+<label>منطقتك</label><select id="dvz"><option value="">اختار</option>${opts(ZN)}</select>
+<label>رقم التواصل / الواتساب</label><input type="tel" id="dvp" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="tel">
+<label>طريقة التواصل المفضلة</label><select id="dvm">${opts(ME)}</select>
+<label>حالة الجهاز الآن</label><select id="dva"><option>متاح</option><option>غير متاح</option></select>
+<label class="ck"><input type="checkbox" id="dvk"><span>أوافق على عرض رقمي في المنصة للتواصل المباشر بشأن هذا الجهاز، وأقرّ أن الجهاز نظيف وصالح للاستخدام.</span></label>
+<div class="err" id="dverr"></div><button class="go" id="dvgo">✉️ إرسال</button><p class="sub2" style="text-align:center">المبادرة تطوعية ومجانية. يظهر الجهاز في القسم بعد مراجعة الإدارة.</p>`;
+  $("mmbg").classList.add("on");$("mmx").onclick=window.__mm.close;$("dvgo").onclick=send;
+}
+async function send(){
+  const t=$("dvt").value,z=$("dvz").value,m=$("dvm").value,a=$("dva").value,ck=$("dvk").checked,er=$("dverr");
+  const ph=$("dvp").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"");
+  er.textContent="";
+  if(!t)return er.textContent="اختار نوع الجهاز";
+  if(!z)return er.textContent="اختار منطقتك";
+  if(!/^01\d{9}$/.test(ph))return er.textContent="اكتب رقم موبايل صحيح من 11 رقم";
+  if(!ck)return er.textContent="لازم توافق على عرض رقمك في المنصة";
+  try{const x=+localStorage.getItem("obour_dev_t")||0;if(Date.now()-x<60000)return er.textContent="استنى دقيقة قبل ما تبعت طلب تاني"}catch(e){}
+  const n=no(),v={[D.type]:t,[D.phone]:ph,[D.meth]:m,[D.av1]:a==="متاح"?"متاح حاليا":"معار موقتا",[D.zone]:z,[D.av2]:a,[D.no]:n,[D.ok]:"موافق"};
+  const body=new URLSearchParams();Object.keys(v).forEach(k=>body.append(k,v[k]));
+  const go=$("dvgo");go.disabled=true;go.textContent="جاري الإرسال...";
+  try{
+    await fetch(FB+"formResponse",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()});
+    try{localStorage.setItem("obour_dev_t",String(Date.now()))}catch(e){}
+    $("mm").innerHTML=`<button class="x" id="mmx" aria-label="إغلاق">×</button><div class="ok"><div style="font-size:42px">✅</div><h3>وصل طلب إضافة جهازك</h3><div>رقم الطلب</div><div class="no">${n}</div><p class="sub2">هيظهر في القسم بعد مراجعة الإدارة. احتفظ بالرقم لو حبيت تسأل عنه.</p><button class="go" id="mdone">تمام</button></div>`;
+    $("mmx").onclick=$("mdone").onclick=window.__mm.close;
+  }catch(e){
+    go.disabled=false;go.textContent="✉️ إرسال";
+    er.innerHTML='تعذّر الإرسال (تأكد من النت). ابعتها من النموذج مباشرة: <a href="'+FB+"viewform?usp=pp_url&"+body.toString().replace(/&/g,"&amp;")+'" target="_blank" rel="noopener">افتح النموذج</a>';
+  }
+}
+document.addEventListener("click",e=>{const b=e.target.closest("#devadd");if(b){e.preventDefault();open()}});
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const FB="https://docs.google.com/forms/d/e/1FAIpQLSet64Sv0GvAq8YWepsP-_hTl7CueeqXr6VA9xf2gwnQ0W3mxw/";
+const S={name:"entry.936339570",type:"entry.156273632",zone:"entry.524225646",phone:"entry.1088612694",loc:"entry.904305150",hrs:"entry.1122375852",grp:"entry.2014239630",src:"entry.834108280",no:"entry.2067523556",ok:"entry.463257754"};
+const TY=["صيدلية","مطعم","عيادة","طبلية اهل الحي","خدمة من البيت","توصيل طلبات","سوبر ماركت","اخري"];
+const ZN=["الواحة","الياقوت","الفيروز","الماسة","اللؤلؤة - فالي تورز","خارج الحي"];
+const SR=["انا صاحبها - وانا مسؤول عن صحة البيانات","اعرف صاحبها وهو موافق - وانا مسؤول عن صحة البيانات","جربتها وكانت كويسة - وانا مسؤول عن صحة البيانات"];
+const SRL=["أنا صاحبها","أعرف صاحبها وهو موافق","جربتها وكانت كويسة"];
+const no=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");let r;try{const a=new Uint16Array(1);crypto.getRandomValues(a);r=a[0]%10000}catch(e){r=Math.floor(Math.random()*10000)}return "SV-"+p(d.getMonth()+1)+p(d.getDate())+"-"+String(r).padStart(4,"0")};
+const opts=a=>a.map(x=>`<option>${x}</option>`).join("");
+const esc2=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+function open(){
+  $("mm").innerHTML=`<button class="x" id="mmx" aria-label="إغلاق">×</button><h3>📝 أضف خدمة للدليل</h3>
+<label>اسم الخدمة</label><input type="text" id="svn" autocomplete="off">
+<label>النوع</label><select id="svt"><option value="">اختار</option>${opts(TY)}</select>
+<label>العنوان / المنطقة</label><select id="svz"><option value="">اختار</option>${opts(ZN)}</select>
+<label>رقم التليفون</label><input type="tel" id="svp" inputmode="tel" placeholder="01xxxxxxxxx">
+<label>المواعيد</label><input type="text" id="svh" placeholder="مثال: من 9 ص إلى 11 م، أو طول اليوم">
+<label>رابط الموقع على الخريطة (اختياري)</label><input type="text" id="svl" placeholder="https://maps.app.goo.gl/...">
+<label>رابط جروب الواتساب (اختياري)</label><input type="text" id="svg">
+<label>تعرف الخدمة منين</label><select id="svs"><option value="">اختار</option>${SRL.map((x,i)=>`<option value="${i}">${x}</option>`).join("")}</select>
+<label class="ck"><input type="checkbox" id="svk"><span>أقرّ بأن البيانات صحيحة وأوافق على نشرها في المنصة على مسؤوليتي الشخصية.</span></label>
+<div class="err" id="sverr"></div><button class="go" id="svgo">✉️ إرسال</button><p class="sub2" style="text-align:center">الخدمات بتتراجع قبل ما تظهر في المنصة، والنشر مجاني.</p>`;
+  $("mmbg").classList.add("on");$("mmx").onclick=window.__mm.close;$("svgo").onclick=send;
+}
+async function send(){
+  const g=i=>$(i).value.trim(),er=$("sverr");
+  const n=g("svn"),t=g("svt"),z=g("svz"),h=g("svh"),l=g("svl"),gr=g("svg"),s=g("svs"),ck=$("svk").checked;
+  const ph=g("svp").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^0-9+؛;,\n\- ]/g,"").trim();
+  er.textContent="";
+  if(n.length<2)return er.textContent="اكتب اسم الخدمة";
+  if(!t)return er.textContent="اختار النوع";
+  if(!z)return er.textContent="اختار المنطقة";
+  if(ph.replace(/\D/g,"").length<8)return er.textContent="اكتب رقم تليفون صحيح";
+  if(h.length<2)return er.textContent="اكتب المواعيد، أو اكتب: طول اليوم";
+  if(s==="")return er.textContent="اختار: تعرف الخدمة منين";
+  if(!ck)return er.textContent="لازم توافق على الإقرار";
+  try{const x=+localStorage.getItem("obour_svc_t")||0;if(Date.now()-x<60000)return er.textContent="استنى دقيقة قبل ما تبعت طلب تاني"}catch(e){}
+  const id=no(),v={[S.name]:n,[S.type]:t,[S.zone]:z,[S.phone]:ph,[S.loc]:l||"لا يوجد لوكيشن",[S.hrs]:h,[S.grp]:gr||"لا يوجد رابط جروب",[S.src]:SR[+s],[S.no]:id,[S.ok]:"اوافق على نشر الخدمة فى بيانات المنصة"};
+  const body=new URLSearchParams();Object.keys(v).forEach(k=>body.append(k,v[k]));
+  const go=$("svgo");go.disabled=true;go.textContent="جاري الإرسال...";
+  try{
+    await fetch(FB+"formResponse",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()});
+    try{localStorage.setItem("obour_svc_t",String(Date.now()))}catch(e){}
+    $("mm").innerHTML=`<button class="x" id="mmx" aria-label="إغلاق">×</button><div class="ok"><div style="font-size:42px">✅</div><h3>وصل طلب إضافة الخدمة</h3><div>رقم الطلب</div><div class="no">${id}</div><p class="sub2">هنراجعها وتظهر في الدليل بعد كده. احتفظ بالرقم لو حبيت تسأل عنها.</p><button class="go" id="mdone">تمام</button></div>`;
+    $("mmx").onclick=$("mdone").onclick=window.__mm.close;
+  }catch(e){
+    go.disabled=false;go.textContent="✉️ إرسال";
+    er.innerHTML='تعذّر الإرسال (تأكد من النت). ابعتها من النموذج مباشرة: <a href="'+esc2(FB+"viewform?usp=pp_url&"+body.toString())+'" target="_blank" rel="noopener">افتح النموذج</a>';
+  }
+}
+document.addEventListener("click",e=>{const b=e.target.closest("#svcadd");if(b){e.preventDefault();open()}});
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const FB="https://docs.google.com/forms/d/e/1FAIpQLSf7ri4C1qOGUatojK52qYJK_7gAMxeAtHZRjQtYY_WgM8BsXw/";
+const R={name:"entry.2048039304",prob:"entry.936339570",fix:"entry.2144215216",no:"entry.125218351",ok:"entry.463257754"};
+const PR=["الرقم غلط","العنوان غلط","المحل اتقفل أو اتنقل","المواعيد اتغيرت","رقم التواصل","الجهاز اتعار أو غير متاح"];
+const no=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");let r;try{const a=new Uint16Array(1);crypto.getRandomValues(a);r=a[0]%10000}catch(e){r=Math.floor(Math.random()*10000)}return "RP-"+p(d.getMonth()+1)+p(d.getDate())+"-"+String(r).padStart(4,"0")};
+const esc2=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+function open(nm,pre){
+  const dev=pre==="الجهاز اتعار أو غير متاح";
+  $("mm").innerHTML=`<button class="x" id="mmx" aria-label="إغلاق">×</button><h3>✏️ ${dev?"حدّث حالة الجهاز":"بلّغ عن تعديل"}</h3>
+<label>الخدمة</label><input type="text" id="rpn" value="${esc2(nm)}" readonly>
+<label>إيه المشكلة؟</label><select id="rpp">${PR.map(x=>`<option${x===pre?" selected":""}>${x}</option>`).join("")}</select>
+<label>التعديل الصح</label><textarea id="rpf" placeholder="${dev?"مثال: الجهاز اتعار لحد يوم كذا، أو رجع متاح":"اكتب المعلومة الصحيحة"}"></textarea>
+<label class="ck"><input type="checkbox" id="rpk"><span>أوافق على نشر التعديل بالمنصة وأتحمل مسؤوليته.</span></label>
+<div class="err" id="rperr"></div><button class="go" id="rpgo">✉️ إرسال</button><p class="sub2" style="text-align:center">الإدارة بتراجع البلاغ قبل تعديل الدليل.</p>`;
+  $("mmbg").classList.add("on");$("mmx").onclick=window.__mm.close;$("rpgo").onclick=send;
+}
+async function send(){
+  const n=$("rpn").value.trim(),p=$("rpp").value,f=$("rpf").value.trim(),ck=$("rpk").checked,er=$("rperr");
+  er.textContent="";
+  if(f.length<2)return er.textContent="اكتب التعديل الصح";
+  if(!ck)return er.textContent="لازم توافق على النشر";
+  try{const x=+localStorage.getItem("obour_rp_t")||0;if(Date.now()-x<30000)return er.textContent="استنى شوية قبل بلاغ تاني"}catch(e){}
+  const id=no(),v={[R.name]:n,[R.prob]:p,[R.fix]:f,[R.no]:id,[R.ok]:"اوافق على نشر الخدمة بالمنصة"};
+  const body=new URLSearchParams();Object.keys(v).forEach(k=>body.append(k,v[k]));
+  const go=$("rpgo");go.disabled=true;go.textContent="جاري الإرسال...";
+  try{
+    await fetch(FB+"formResponse",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()});
+    try{localStorage.setItem("obour_rp_t",String(Date.now()))}catch(e){}
+    $("mm").innerHTML=`<button class="x" id="mmx" aria-label="إغلاق">×</button><div class="ok"><div style="font-size:42px">✅</div><h3>وصل بلاغك</h3><div>رقم البلاغ</div><div class="no">${id}</div><p class="sub2">شكرًا لمساعدتك في تحديث الدليل. احتفظ بالرقم لو حبيت تسأل عنه.</p><button class="go" id="mdone">تمام</button></div>`;
+    $("mmx").onclick=$("mdone").onclick=window.__mm.close;
+  }catch(e){
+    go.disabled=false;go.textContent="✉️ إرسال";
+    er.innerHTML='تعذّر الإرسال (تأكد من النت). ابعته من النموذج مباشرة: <a href="'+esc2(FB+"viewform?usp=pp_url&"+body.toString())+'" target="_blank" rel="noopener">افتح النموذج</a>';
+  }
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-rp]");if(b){e.preventDefault();e.stopPropagation();open(b.getAttribute("data-rp"),b.getAttribute("data-pr")||"الرقم غلط")}},true);
+})();
+</script>
 <button id="top" aria-label="العودة للأعلى">⬆️ للأعلى</button>
 <nav class="nav"><div>
   <button data-v="guide" class="on"><span>🧭</span>الدليل</button>
@@ -533,7 +674,7 @@ const esc=t=>String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").rep
 const safeUrl=u=>/^https:\/\//i.test(u||"")?esc(u):"";
 function card(x){
   const c=cn(x.c),f=fav.has(x.n);
-  const bt=x.s==="in"?(x.a==="عام"?"الحي 13 و 14":x.a==="ح14"?"الحي 14":dist(x.a)+" - "+x.a):x.s==="gov"?"مصلحة / جهة خدمية":x.s==="flt"?"أعطال وشكاوى":x.s==="mosq"?"🕌 "+x.a:x.s==="schl"?"🎓 "+(x.a==="ح14"?"الحي 14":x.a+" – الحي 14"):x.s==="grp"?"💬 جروب واتساب"+(x.a==="ح14"?" – الحي 14":x.a&&x.a!=="عام"?" – "+x.a:""):"خارج الحي";
+  const bt=x.s==="in"?(x.a==="عام"?"الحي 13 و 14":x.a==="ح14"?"الحي 14":dist(x.a)+" - "+x.a):x.s==="gov"?"مصلحة / جهة خدمية":x.s==="flt"?"أعطال وشكاوى":x.s==="mosq"?"🕌 "+x.a:x.s==="schl"?"🎓 "+(x.a==="ح14"?"الحي 14":x.a==="عام"?"الحي 13 و 14":dist(x.a)+" – "+x.a):x.s==="grp"?"💬 جروب واتساب"+(x.a==="ح14"?" – الحي 14":x.a&&x.a!=="عام"?" – "+x.a:""):"خارج الحي";
   let h=`<div class="card"><div class="ct"><div class="ci">${c.i}</div><div><h4>${esc(x.n)}</h4><div class="k">${esc(c.n)}</div></div><button class="star ${f?"on":""}" data-f="${x.id}" aria-label="مفضلة">${f?"★":"☆"}</button></div>
   <div class="badges"><span class="b ${x.s==="in"?"":"o"}">📍 ${esc(bt)}</span>${x.st?`<span class="b ${x.st[1]}">${esc(x.st[0])}</span>`:""}${x.dl?`<span class="b g">🚴 توصيل</span>`:""}</div>`;
   if(x.ad||x.h||x.note){h+=`<div class="det">`;
@@ -549,7 +690,7 @@ function card(x){
   if(m)h+=`<a class="btn ghost sm" href="${m}" target="_blank" rel="noopener">🗺️ خريطة</a>`;
   {const ph=x.p.map(r=>r.split("|")[0]).slice(0,2).join(" - ");const tx=x.n+(ph?"\n📞 "+ph:"")+(x.ad?"\n📍 "+x.ad:"")+"\n\nمن منصة خدمات الأحياء 13-14:\n"+SHARE_URL;
   h+=`<a class="btn ghost sm" href="https://wa.me/?text=${encodeURIComponent(tx)}" target="_blank" rel="noopener">📤 شارك</a>`}
-  if(x.c==="med")h+=`<a class="btn ghost sm" href="https://docs.google.com/forms/d/e/1FAIpQLSf7ri4C1qOGUatojK52qYJK_7gAMxeAtHZRjQtYY_WgM8BsXw/viewform?usp=pp_url&entry.2048039304=${encodeURIComponent(x.n+" – "+x.a)}&entry.936339570=${encodeURIComponent("الجهاز اتعار أو غير متاح")}" target="_blank" rel="noopener">✏️ حدّث حالة الجهاز</a>`;else h+=`<a class="btn ghost sm" href="https://docs.google.com/forms/d/e/1FAIpQLSf7ri4C1qOGUatojK52qYJK_7gAMxeAtHZRjQtYY_WgM8BsXw/viewform?usp=pp_url&entry.2048039304=${encodeURIComponent(x.n)}" target="_blank" rel="noopener">✏️ بلّغ عن تعديل</a>`;
+  if(x.c==="med")h+=`<a class="btn ghost sm" href="#" data-rp="${esc(x.n+" – "+x.a)}" data-pr="الجهاز اتعار أو غير متاح">✏️ حدّث حالة الجهاز</a>`;else h+=`<a class="btn ghost sm" href="#" data-rp="${esc(x.n)}">✏️ بلّغ عن تعديل</a>`;
   if(!x.p.length&&!m&&!w&&!fb)h+=`<span class="k">لسه مفيش وسيلة تواصل</span>`;
   return h+`</div></div>`;
 }
@@ -777,7 +918,7 @@ function newsInit(){
 })();
 
 /* ===== قسم إعارة مستلزمات طبية بين الجيران ===== */
-function medHead(){return `<div class="medn"><b>تنويه:</b> المبادرة تطوعية ومجانية بين الجيران؛ يرجى التأكد من تعقيم الجهاز وصلاحيته واستخدامه تحت إشراف طبي. المنصة مجرد وسيلة تواصل ولا تتحمل مسؤولية الاستخدام، ولا تضمن توفر الجهاز، وليست بديلًا للإسعاف في الطوارئ.</div><p style="margin:0 0 12px"><a class="btn" href="https://forms.gle/a2rAsx1yxCHHoSKXA" target="_blank" rel="noopener" style="display:block;width:100%;box-sizing:border-box">➕ أضف جهازك</a></p>`}
+function medHead(){return `<div class="medn"><b>تنويه:</b> المبادرة تطوعية ومجانية بين الجيران؛ يرجى التأكد من تعقيم الجهاز وصلاحيته واستخدامه تحت إشراف طبي. المنصة مجرد وسيلة تواصل ولا تتحمل مسؤولية الاستخدام، ولا تضمن توفر الجهاز، وليست بديلًا للإسعاف في الطوارئ.</div><p style="margin:0 0 12px"><a class="btn" id="devadd" href="#" role="button" style="display:block;width:100%;box-sizing:border-box">➕ أضف جهازك</a></p>`}
 
 async function loadData(){
   const cfg=window.CONFIG||{};
@@ -941,6 +1082,7 @@ async function submitMsg(){
 }
 const mc=$("msgc");if(mc)mc.onclick=e=>{e.preventDefault();openMsg()};
 window.openMsg=openMsg;
+window.__mm={close:closeMsg};
 })();
 </script>
 </body>
