@@ -94,7 +94,7 @@ OneSignalDeferred.push(async function(OneSignal){
 .num{background:var(--brand2);color:var(--brand);border-radius:8px;padding:0 8px;font-size:13px}
 .search{width:100%;border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:11px 14px;font-size:15px}
 .sub{color:var(--mut);font-size:13px;margin:0 0 10px}
-.zones{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.zones{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .zl{grid-column:1/-1;color:var(--mut);font-size:12px;font-weight:700;margin-top:6px}
 .zl2{color:var(--ink);font-size:13.5px}
 .zone.ou:not(.on) span{color:var(--ink);opacity:.8;font-size:11.5px}
@@ -103,13 +103,15 @@ OneSignalDeferred.push(async function(OneSignal){
 html[data-t=dark] .zn{color:#e8eef5}html[data-t=dark] .zn a{color:#7fd0ff}
 #resw{scroll-margin-top:84px}
 .zone[data-z="الواحة"],.zone[data-z="الياقوت"],.zone[data-z="الفيروز"],.zone[data-z="الماسة"],.zone[data-z="اللؤلؤة"]{height:44px;padding-top:2px;padding-bottom:2px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.zone[data-z="الواحة"] b,.zone[data-z="الياقوت"] b,.zone[data-z="الفيروز"] b,.zone[data-z="الماسة"] b,.zone[data-z="اللؤلؤة"] b{line-height:1.3}
+.zone[data-z="الواحة"] span,.zone[data-z="الياقوت"] span,.zone[data-z="الفيروز"] span,.zone[data-z="الماسة"] span,.zone[data-z="اللؤلؤة"] span{line-height:1.2}
 .zone[data-z="الفيروز"] span,.zone[data-z="الماسة"] span,.zone[data-z="اللؤلؤة"] span{font-size:9.5px;white-space:nowrap}
 .zone:first-child{grid-column:1/-1}
-.zone{grid-column:span 3;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:3px 10px;text-align:right;cursor:pointer}
-.zone.w3{grid-column:span 2;padding:3px 8px}
-.zone.w3 b{font-size:12px;line-height:1.3}
-.zone b{display:block;font-size:13px;line-height:1.3}
-.zone span{font-size:10.5px;color:var(--mut);line-height:1.2}
+.zone{grid-column:span 3;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:6px 10px;text-align:right;cursor:pointer}
+.zone.w3{grid-column:span 2;padding:6px 8px}
+.zone.w3 b{font-size:12px;line-height:1.4}
+.zone b{display:block;font-size:13px}
+.zone span{font-size:10.5px;color:var(--mut)}
 .zone.alt span{font-size:9px;white-space:nowrap}
 .zone.alt:not(.on){border-right:5px solid #c0392b}
 .zone.on{background:var(--ink);color:var(--bg)}
